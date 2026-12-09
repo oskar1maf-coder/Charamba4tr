@@ -125,7 +125,8 @@ const fD=new Intl.DateTimeFormat('en-GB',{...tz,weekday:'short',day:'numeric',mo
 const fT=new Intl.DateTimeFormat('en-GB',{...tz,hour:'2-digit',minute:'2-digit'});
 const fL=new Intl.DateTimeFormat('en-GB',{...tz,weekday:'long',day:'numeric',month:'long'});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const thumb=p=>p.type==='photo'?p.asset:'posters/'+p.asset.replace(/\.mp4$/,'.jpg');
+const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 160"><rect width="90" height="160" fill="#1b1830"/><text x="45" y="84" fill="#9d8cff" font-family="sans-serif" font-size="11" text-anchor="middle">coming</text></svg>');
+const thumb=p=>!p.asset?PH:p.type==='photo'?p.asset:'posters/'+p.asset.replace(/\.mp4$/,'.jpg');
 let orig=[],plan=[],snap={profile:{},posts:[]},sel=null;
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
@@ -157,7 +158,7 @@ function render(){
   for(const p of [...plan].sort((a,b)=>new Date(a.date)-new Date(b.date))){
     const d=new Date(p.date),day=fL.format(d);
     if(day!==last){h+=`<p class="sec">${esc(day)}</p>`;last=day;}
-    h+=`<div class="post"><img src="${esc(thumb(p))}" alt="" loading="lazy"><div class="i"><span class="time">${esc(fT.format(d))}</span><span class="chip ${esc(p.status)}">${esc(p.status)}</span><span class="cap">${esc(p.caption)}</span><span class="small">${p.grid===false?'Reels tab only':'On grid'} · ${esc(p.asset)}</span>${p.permalink?`<a href="${esc(p.permalink)}">View on Instagram</a>`:''}</div></div>`;
+    h+=`<div class="post"><img src="${esc(thumb(p))}" alt="" loading="lazy"><div class="i"><span class="time">${esc(fT.format(d))}</span><span class="chip ${esc(p.status)}">${esc(p.status)}</span><span class="cap">${esc(p.caption)}</span><span class="small">${p.grid===false?'Reels tab only':'On grid'} · ${esc(p.asset||p.note||'video not added yet')}</span>${p.permalink?`<a href="${esc(p.permalink)}">View on Instagram</a>`:''}</div></div>`;
   }
   document.getElementById('l').innerHTML=h||'<p class="empty">Nothing scheduled.</p>';
   renderMonth();
@@ -223,7 +224,7 @@ document.getElementById('copy').onclick=async()=>{
     const o=orig.find(x=>x.id===p.id);if(!o)continue;
     const moved=o.date!==p.date,flip=(o.grid!==false)!==(p.grid!==false);
     if(!moved&&!flip)continue;
-    lines.push(`- ${p.id} (${p.asset}): ${fD.format(new Date(p.date))} ${fT.format(new Date(p.date))} · ${p.grid===false?'Reels tab only':'on grid'}`);
+    lines.push(`- ${p.id} (${p.asset||'no video yet'}): ${fD.format(new Date(p.date))} ${fT.format(new Date(p.date))} · ${p.grid===false?'Reels tab only':'on grid'}`);
   }
   const txt=lines.join('\n'),out=document.getElementById('out');
   out.value=txt;out.style.display='block';

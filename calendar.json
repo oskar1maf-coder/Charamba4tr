@@ -1,5 +1,5 @@
 {
-  "_readme": "Posts go out automatically when status is \"approved\" and the date has passed (checked every 15 minutes). Status flow: draft -> approved -> publishing -> posted (or failed). Only Charamba approves. Times are Copenhagen time. \"grid\": false keeps a reel off the main profile grid (Reels tab only); default true. Posts with \"status\": \"placeholder\" have no video yet and are never published.",
+  "_readme": "Posts go out automatically when status is \"approved\" and the date has passed (checked every 15 minutes). Status flow: draft -> approved -> publishing -> posted (or failed). Only Charamba approves. Times are Copenhagen time. \"grid\": false keeps a reel off the main profile grid (Reels tab only); default true. Posts with \"status\": \"placeholder\" have no video yet and are never published. TikTok: \"tiktok_status\" goes draft -> approved -> scheduled (scheduled in TikTok Studio, up to 10 days ahead, by the weekly Sunday run).",
   "posts": [
     {
       "id": "w1-01",
@@ -7,11 +7,13 @@
       "type": "reel",
       "asset": "12-city-reel-4-blue-fx.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "I been goin fast 4 a while... The City – Charamba",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "w1-03",
@@ -19,11 +21,13 @@
       "type": "reel",
       "asset": "2-city-reel-5.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "The City out now, go save it, love ⚡",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "w1-04",
@@ -31,11 +35,13 @@
       "type": "reel",
       "asset": "11-city-reel-1.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "The city got me goin insane 🗣️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "w1-05",
@@ -43,11 +49,13 @@
       "type": "reel",
       "asset": "2-city-reel-3.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Back 2 the city again 🏙️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-01",
@@ -55,11 +63,13 @@
       "type": "reel",
       "asset": "15-city-reel-2.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "So many options 🗣️",
       "status": "draft",
-      "grid": true
+      "grid": true,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-02",
@@ -67,11 +77,13 @@
       "type": "reel",
       "asset": "17-city-reel-6.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Always end up goin back.. 🏙️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-03",
@@ -79,11 +91,13 @@
       "type": "reel",
       "asset": "6-city-reel-4.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Peace 4 the mind...",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-04",
@@ -91,11 +105,13 @@
       "type": "reel",
       "asset": "14-city-reel-3.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Tap inn ⚡",
       "status": "draft",
-      "grid": true
+      "grid": true,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-05",
@@ -103,11 +119,13 @@
       "type": "reel",
       "asset": "18-city-reel-3.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "One step at a time. Steadyy.",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "bnp-bts",
@@ -115,12 +133,14 @@
       "type": "reel",
       "asset": null,
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Business n Pleasure. 31.12 ⚡",
       "status": "placeholder",
       "grid": false,
-      "note": "BTS from the Business n Pleasure shoot, video not added yet"
+      "note": "BTS from the Business n Pleasure shoot, video not added yet",
+      "tiktok_status": "placeholder"
     },
     {
       "id": "bnp-mv",
@@ -129,12 +149,14 @@
       "asset": null,
       "platforms": [
         "instagram",
-        "youtube"
+        "youtube",
+        "tiktok"
       ],
       "caption": "Business n Pleasure out now ⚡",
       "status": "placeholder",
       "grid": true,
-      "note": "Full music video. Instagram Reel + YouTube, video not added yet"
+      "note": "Full music video. Instagram Reel + YouTube, video not added yet",
+      "tiktok_status": "placeholder"
     },
     {
       "id": "tc-06",
@@ -142,11 +164,13 @@
       "type": "reel",
       "asset": "11-city-reel-5.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Soon as i leave.. 🏙️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-07",
@@ -154,11 +178,13 @@
       "type": "reel",
       "asset": "8-city-reel-1.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "We keep goin.",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-08",
@@ -166,11 +192,13 @@
       "type": "reel",
       "asset": "2-city-reel-2.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Ain't tryna play it safe 🗣️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-09",
@@ -178,11 +206,13 @@
       "type": "reel",
       "asset": "15-city-reel-3.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Cph on my mind 🏙️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-10",
@@ -190,11 +220,13 @@
       "type": "reel",
       "asset": "11-city-reel-4.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Had 2 take it out of town..",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-11",
@@ -202,11 +234,13 @@
       "type": "reel",
       "asset": "6-city-reel-6.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Can't stay away 🏙️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-12",
@@ -214,11 +248,13 @@
       "type": "reel",
       "asset": "12-city-reel-5-blue.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Based on true events.",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-13",
@@ -226,11 +262,13 @@
       "type": "reel",
       "asset": "5-city-reel-3.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "The City, link in bio ⚡",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-14",
@@ -238,11 +276,13 @@
       "type": "reel",
       "asset": "17-city-reel-2.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Pull up in a Wraith 🗣️",
       "status": "draft",
-      "grid": true
+      "grid": true,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-15",
@@ -250,11 +290,13 @@
       "type": "reel",
       "asset": "9-city-reel-6.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Lesgoo. Stream The City",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-16",
@@ -262,11 +304,13 @@
       "type": "reel",
       "asset": "8-city-reel-4.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Just getting started tbh.",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-17",
@@ -274,11 +318,13 @@
       "type": "reel",
       "asset": "6-city-reel-5.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Every time i leave.. 🏙️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-18",
@@ -286,11 +332,13 @@
       "type": "reel",
       "asset": "11-city-reel-3.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Thx for the love on The City, love.",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-19",
@@ -298,11 +346,13 @@
       "type": "reel",
       "asset": "4-city-reel-4.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "What i speak on the mic 🗣️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-20",
@@ -310,11 +360,13 @@
       "type": "reel",
       "asset": "16-city-reel-5.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Shot this one with the bros ⚡",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-21",
@@ -322,11 +374,13 @@
       "type": "reel",
       "asset": "15-city-reel-6.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Always back 2 Cph 🏙️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-22",
@@ -334,11 +388,13 @@
       "type": "reel",
       "asset": "8-city-reel-5.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Steadyy.",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-23",
@@ -346,11 +402,13 @@
       "type": "reel",
       "asset": "6-city-reel-1.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Which moves 2 make..",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-24",
@@ -358,11 +416,13 @@
       "type": "reel",
       "asset": "2-city-reel-6.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "The City out now, go streeeam ⚡",
       "status": "draft",
-      "grid": true
+      "grid": true,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-25",
@@ -370,11 +430,13 @@
       "type": "reel",
       "asset": "18-city-reel-6.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "If u dont know now u know, love.",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-26",
@@ -382,11 +444,13 @@
       "type": "reel",
       "asset": "11-city-reel-6.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "End up goin back 🏙️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-27",
@@ -394,11 +458,13 @@
       "type": "reel",
       "asset": "8-city-reel-3.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Lesgoo ⚡",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     },
     {
       "id": "tc-28",
@@ -406,11 +472,13 @@
       "type": "reel",
       "asset": "6-city-reel-3.mp4",
       "platforms": [
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "caption": "Back 2 the city again 🏙️",
       "status": "draft",
-      "grid": false
+      "grid": false,
+      "tiktok_status": "draft"
     }
   ]
 }

@@ -46,6 +46,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .draft{background:#2a2840;color:#c7c4e6}.approved{background:#1d3b2a;color:var(--ok)}.publishing{background:#3b3315;color:#f2d06b}.posted{background:#1f2f4a;color:#8cb8ff}.failed{background:#4a1f26;color:#ff8c9a}
 .small{font-size:12px;color:var(--muted)}
 a{color:var(--accent)}
+/* month */
+.mh{display:flex;align-items:center;justify-content:space-between;padding:16px 12px 10px}
+.mh b{font-size:18px}.mh button{width:40px;height:40px;border-radius:50%;font-size:24px;background:var(--card)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:0 6px}
+#wd span{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding-bottom:4px}
+.d{position:relative;aspect-ratio:3/4;border-radius:7px;background:#121022;overflow:hidden;font-size:12px}
+.d.x{background:transparent}
+.d .num{position:absolute;left:4px;top:3px;font-weight:700;text-shadow:0 1px 3px #000;z-index:1}
+.d img{width:100%;height:100%;object-fit:cover;display:block}
+.d .cnt{position:absolute;right:3px;bottom:3px;font-size:10px;font-weight:800;background:rgba(0,0,0,.7);border-radius:6px;padding:1px 5px}
+.d.today{outline:2px solid var(--text);outline-offset:-2px}
+.d.s-approved{outline:2px solid var(--ok);outline-offset:-2px}
+.d.s-draft{outline:2px solid var(--accent);outline-offset:-2px}
+.d.pick{outline:3px solid #fff;outline-offset:-3px}
+.d.has{cursor:pointer}
 /* save bar */
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,10,20,.96);border-top:1px solid var(--line);display:none}
 .bar.on{display:block}
@@ -57,7 +72,7 @@ a{color:var(--accent)}
 </style>
 </head>
 <body>
-<nav class="tabs"><button class="on" data-v="grid">Grid</button><button data-v="list">Schedule</button></nav>
+<nav class="tabs"><button class="on" data-v="grid">Grid</button><button data-v="month">Month</button><button data-v="list">Schedule</button></nav>
 
 <section class="view on" id="grid">
   <div class="prof"><img class="pic" id="pic" alt=""><div class="stats"><div><b id="n">–</b><span>posts</span></div><div><b id="fr">–</b><span>followers</span></div><div><b id="fg">–</b><span>following</span></div></div></div>
@@ -67,6 +82,13 @@ a{color:var(--accent)}
   <div class="grid" id="g"></div>
   <p class="sec">Reels tab only</p>
   <div class="strip" id="ro"></div>
+</section>
+
+<section class="view" id="month">
+  <div class="mh"><button id="prev" aria-label="Previous month">‹</button><b id="mt"></b><button id="next" aria-label="Next month">›</button></div>
+  <div class="cal" id="wd"></div>
+  <div class="cal" id="cal"></div>
+  <div id="dayl" style="margin-top:14px"></div>
 </section>
 
 <section class="view" id="list"><div id="l" style="padding-top:12px"></div></section>
@@ -116,10 +138,43 @@ function render(){
     h+=`<div class="post"><img src="${esc(thumb(p))}" alt="" loading="lazy"><div class="i"><span class="time">${esc(fT.format(d))}</span><span class="chip ${esc(p.status)}">${esc(p.status)}</span><span class="cap">${esc(p.caption)}</span><span class="small">${p.grid===false?'Reels tab only':'On grid'} · ${esc(p.asset)}</span>${p.permalink?`<a href="${esc(p.permalink)}">View on Instagram</a>`:''}</div></div>`;
   }
   document.getElementById('l').innerHTML=h||'<p class="empty">Nothing scheduled.</p>';
+  renderMonth();
   const ch=changes();
   document.getElementById('bar').classList.toggle('on',ch.length>0);
   document.getElementById('msg').textContent=ch.length+(ch.length===1?' change':' changes');
 }
+
+// ---- month view ----
+const ymd=d=>new Intl.DateTimeFormat('en-CA',{...tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const today=ymd(new Date());
+let mY=+today.slice(0,4),mM=+today.slice(5,7),pick=null;
+document.getElementById('wd').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span>${x}</span>`).join('');
+document.getElementById('prev').onclick=()=>{if(--mM<1){mM=12;mY--;}pick=null;renderMonth();};
+document.getElementById('next').onclick=()=>{if(++mM>12){mM=1;mY++;}pick=null;renderMonth();};
+function dayItems(key){
+  const planned=plan.filter(p=>ymd(new Date(p.date))===key).map(p=>({img:thumb(p),status:p.status,date:p.date,p}));
+  const live=snap.posts.filter(p=>p.timestamp&&ymd(new Date(p.timestamp))===key&&!plan.some(q=>q.media_id===p.id)).map(p=>({img:p.thumb,status:'live',date:p.timestamp,live:p}));
+  return [...planned,...live].sort((a,b)=>new Date(a.date)-new Date(b.date));
+}
+function renderMonth(){
+  document.getElementById('mt').textContent=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'}).format(new Date(mY,mM-1,1));
+  const first=(new Date(mY,mM-1,1).getDay()+6)%7, days=new Date(mY,mM,0).getDate();
+  let h='';
+  for(let i=0;i<first;i++)h+='<div class="d x"></div>';
+  for(let d=1;d<=days;d++){
+    const key=`${mY}-${String(mM).padStart(2,'0')}-${String(d).padStart(2,'0')}`, it=dayItems(key);
+    const st=it.some(x=>x.status==='approved')?'s-approved':it.some(x=>x.status==='draft')?'s-draft':'';
+    h+=`<div class="d ${it.length?'has '+st:''} ${key===today?'today':''} ${key===pick?'pick':''}" data-day="${key}"><span class="num">${d}</span>${it[0]&&it[0].img?`<img src="${esc(it[0].img)}" alt="" loading="lazy">`:''}${it.length>1?`<span class="cnt">${it.length}</span>`:''}</div>`;
+  }
+  document.getElementById('cal').innerHTML=h;
+  const dl=document.getElementById('dayl');
+  if(!pick){dl.innerHTML='<p class="empty">Tap a day to see its posts. Purple = planned, green = approved.</p>';return;}
+  const it=dayItems(pick);
+  dl.innerHTML=`<p class="sec">${esc(fL.format(new Date(pick+'T12:00:00')))}</p>`+(it.length?it.map(x=>x.p
+    ?`<div class="post"><img src="${esc(x.img)}" alt=""><div class="i"><span class="time">${esc(fT.format(new Date(x.date)))}</span><span class="chip ${esc(x.status)}">${esc(x.status)}</span><span class="cap">${esc(x.p.caption)}</span><span class="small">${x.p.grid===false?'Reels tab only':'On grid'}</span></div></div>`
+    :`<div class="post"><img src="${esc(x.img)}" alt=""><div class="i"><span class="time">${esc(fT.format(new Date(x.date)))}</span><span class="chip posted">live</span><span class="cap">${esc(x.live.caption)}</span><a href="${esc(x.live.permalink)}">View on Instagram</a></div></div>`).join(''):'<p class="empty">Nothing this day.</p>');
+}
+document.getElementById('cal').addEventListener('click',e=>{const c=e.target.closest('.d.has');if(!c)return;pick=pick===c.dataset.day?null:c.dataset.day;renderMonth();});
 
 function changes(){
   return plan.filter(p=>{const o=orig.find(x=>x.id===p.id);return o&&(o.date!==p.date||(o.grid!==false)!==(p.grid!==false));});

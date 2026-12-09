@@ -8,7 +8,22 @@ import os
 import sys
 import urllib.request
 
-from graph import IG_ID, GraphError, get
+from graph import IG_ID, GraphError, get, _token
+
+# What is this token allowed to do? (never prints the token itself)
+try:
+    d = get("debug_token", input_token=_token()).get("data", {})
+    print(f"INFO token type: {d.get('type')}  app: {d.get('app_id')} ({d.get('application')})  valid: {d.get('is_valid')}  expires: {d.get('expires_at') or 'never'}")
+    print(f"INFO permissions: {', '.join(d.get('scopes', []))}")
+    for g in d.get("granular_scopes", []):
+        print(f"INFO   {g.get('scope')} -> {g.get('target_ids', 'all')}")
+except GraphError as e:
+    print(f"..  token details unavailable: {e}")
+try:
+    me = get("me", fields="id,name")
+    print(f"INFO token belongs to: {me.get('name')} ({me.get('id')})")
+except GraphError as e:
+    print(f"..  me: {e}")
 
 ok = True
 try:

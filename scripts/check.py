@@ -3,7 +3,10 @@
 Run from the "Check connection" workflow. Prints the username and publishing
 quota, never the token.
 """
+import json
+import os
 import sys
+import urllib.request
 
 from graph import IG_ID, GraphError, get
 
@@ -29,5 +32,24 @@ except GraphError as e:
     ok = False
     print(f"FAIL  publishing permission: {e}")
     print("      -> Make sure the token was generated with instagram_content_publish.")
+
+cal = json.load(open(os.path.join(os.path.dirname(__file__), "..", "calendar.json")))
+assets = sorted({p["asset"] for p in cal["posts"]})
+from graph import CONFIG
+for asset in assets:
+    found = False
+    for base in CONFIG["media_bases"]:
+        url = base + asset
+        try:
+            req = urllib.request.Request(url, headers={"Range": "bytes=0-0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                print(f"OK  media {asset}: {r.status} {r.headers.get('Content-Type')} via {base}")
+                found = True
+                break
+        except Exception as e:
+            print(f"..  media {asset}: not at {base} ({e})")
+    if not found:
+        ok = False
+        print(f"FAIL  media {asset} is not reachable anywhere")
 
 sys.exit(0 if ok else 1)

@@ -21,7 +21,6 @@ from graph import CONFIG, IG_ID, GraphError, get, post, scrub
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 CAL = os.path.join(ROOT, "calendar.json")
-REPO = os.environ.get("GITHUB_REPOSITORY", "oskar1maf-coder/Charamba4tr")
 
 
 def load():
@@ -40,14 +39,22 @@ def save(cal, message):
 
 
 def public_url(asset):
-    """Direct download URL for a release asset (follows GitHub's redirect)."""
-    url = f"https://github.com/{REPO}/releases/download/{CONFIG['release_tag']}/{asset}"
-    try:
-        req = urllib.request.Request(url, headers={"Range": "bytes=0-0"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.geturl()
-    except Exception as e:
-        raise RuntimeError(f"Video file not found in the release: {asset} ({e})")
+    """Public link to a media file that Instagram can download.
+
+    Tries each base in config media_bases (GitHub Pages first, then the raw
+    file link) and returns the first that answers.
+    """
+    errors = []
+    for base in CONFIG["media_bases"]:
+        url = base + asset
+        try:
+            req = urllib.request.Request(url, headers={"Range": "bytes=0-0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if r.status in (200, 206):
+                    return r.geturl()
+        except Exception as e:
+            errors.append(f"{url}: {e}")
+    raise RuntimeError("Media file not reachable: " + "; ".join(errors))
 
 
 def wait_until_ready(container_id, kind):

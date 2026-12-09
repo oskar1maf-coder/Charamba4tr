@@ -1,7 +1,10 @@
 {
   "ig_user_id": "17841424751902654",
   "graph_version": "v22.0",
-  "release_tag": "reels",
   "audio_name": "The City – Charamba",
-  "max_posts_per_run": 1
+  "max_posts_per_run": 1,
+  "media_bases": [
+    "https://oskar1maf-coder.github.io/Charamba4tr/",
+    "https://raw.githubusercontent.com/oskar1maf-coder/Charamba4tr/media/"
+  ]
 }

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charamba – Schedule</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0b0a14;--card:#151329;--line:#2f2b5c;--text:#eeedfa;--muted:#a9a6c9;--accent:#9b8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);padding:20px 16px 40px;max-width:720px;margin:0 auto}
+h1{font-size:24px;font-weight:800}
+.sub{color:var(--muted);font-size:13px;margin:4px 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.day{margin:22px 0 10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.post{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.post video,.post img{width:92px;height:164px;object-fit:cover;border-radius:9px;background:#000;flex:none}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.time{font-size:20px;font-weight:800}
+.cap{font-size:15px;line-height:1.35}
+.file{font-size:12px;color:var(--muted);word-break:break-all}
+.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;width:max-content}
+.draft{background:#2a2840;color:#c7c4e6}
+.approved{background:#1d3b2a;color:#7ee2a6}
+.publishing{background:#3b3315;color:#f2d06b}
+.posted{background:#1f2f4a;color:#8cb8ff}
+.failed{background:#4a1f26;color:#ff8c9a}
+.err{font-size:12px;color:#ff8c9a}
+a{color:var(--accent)}
+.empty{color:var(--muted);padding:30px 0}
+</style>
+</head>
+<body>
+<h1>Charamba – Schedule</h1>
+<p class="sub" id="sub">Loading…</p>
+<div class="legend">
+  <span class="chip draft">draft · not approved</span>
+  <span class="chip approved">approved · will post</span>
+  <span class="chip posted">posted</span>
+  <span class="chip failed">failed</span>
+</div>
+<div id="list"></div>
+<script>
+const SRC = "https://raw.githubusercontent.com/oskar1maf-coder/Charamba4tr/main/calendar.json";
+const fmtDay = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Copenhagen',weekday:'long',day:'numeric',month:'long'});
+const fmtTime = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Copenhagen',hour:'2-digit',minute:'2-digit'});
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch(SRC + "?t=" + Date.now()).then(r => r.json()).then(cal => {
+  const posts = [...cal.posts].sort((a,b) => new Date(a.date) - new Date(b.date));
+  const now = new Date();
+  const upcoming = posts.filter(p => new Date(p.date) >= now && p.status !== 'posted').length;
+  document.getElementById('sub').textContent = `${posts.length} posts · ${upcoming} upcoming · updated ${fmtTime.format(now)}`;
+  const list = document.getElementById('list');
+  if (!posts.length) { list.innerHTML = '<p class="empty">Nothing scheduled.</p>'; return; }
+  let lastDay = '';
+  for (const p of posts) {
+    const d = new Date(p.date), day = fmtDay.format(d);
+    if (day !== lastDay) { list.insertAdjacentHTML('beforeend', `<p class="day">${esc(day)}</p>`); lastDay = day; }
+    const media = p.type === 'photo'
+      ? `<img src="${esc(p.asset)}" alt="" loading="lazy">`
+      : `<video src="${esc(p.asset)}#t=0.5" preload="metadata" muted playsinline controls></video>`;
+    list.insertAdjacentHTML('beforeend', `
+      <div class="post">${media}
+        <div class="info">
+          <span class="time">${fmtTime.format(d)}</span>
+          <span class="chip ${esc(p.status)}">${esc(p.status)}</span>
+          <span class="cap">${esc(p.caption)}</span>
+          <span class="file">${esc(p.asset)}</span>
+          ${p.permalink ? `<a href="${esc(p.permalink)}">View on Instagram</a>` : ''}
+          ${p.error ? `<span class="err">${esc(p.error)}</span>` : ''}
+        </div>
+      </div>`);
+  }
+}).catch(() => { document.getElementById('sub').textContent = "Couldn't load the schedule. Try again in a minute."; });
+</script>
+</body>
+</html>

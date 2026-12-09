@@ -78,7 +78,8 @@ def create_container(p):
     if kind == "photo":
         return post(f"{IG_ID}/media", image_url=public_url(p["asset"]), caption=caption)["id"]
     params = dict(media_type="REELS", video_url=public_url(p["asset"]),
-                  caption=caption, share_to_feed="true")
+                  caption=caption,
+                  share_to_feed="true" if p.get("grid", True) else "false")
     if CONFIG.get("audio_name"):
         params["audio_name"] = CONFIG["audio_name"]
     try:

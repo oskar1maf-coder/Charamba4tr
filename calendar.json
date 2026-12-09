@@ -1,5 +1,5 @@
 {
-  "_readme": "Posts go out automatically when status is \"approved\" and the date has passed (checked every 15 minutes). Status flow: draft -> approved -> publishing -> posted (or failed). Only Charamba approves. Times are Copenhagen time.",
+  "_readme": "Posts go out automatically when status is \"approved\" and the date has passed (checked every 15 minutes). Status flow: draft -> approved -> publishing -> posted (or failed). Only Charamba approves. Times are Copenhagen time. \"grid\": false keeps a reel off the main profile grid (Reels tab only); default true.",
   "posts": [
     {
       "id": "w1-01",

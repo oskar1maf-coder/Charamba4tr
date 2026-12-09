@@ -6,17 +6,10 @@
       "date": "2026-12-09T18:30:00+01:00",
       "type": "reel",
       "asset": "12-city-reel-4-blue-fx.mp4",
-      "platforms": ["instagram"],
+      "platforms": [
+        "instagram"
+      ],
       "caption": "I been goin fast 4 a while... The City – Charamba",
-      "status": "draft"
-    },
-    {
-      "id": "w1-02",
-      "date": "2026-12-10T12:00:00+01:00",
-      "type": "photo",
-      "asset": "studio-shoot.jpg",
-      "platforms": ["instagram"],
-      "caption": "Did a video shoot with the bros ⚡",
       "status": "draft"
     },
     {
@@ -24,7 +17,9 @@
       "date": "2026-12-13T20:00:00+01:00",
       "type": "reel",
       "asset": "2-city-reel-5.mp4",
-      "platforms": ["instagram"],
+      "platforms": [
+        "instagram"
+      ],
       "caption": "The City out now, go save it, love ⚡",
       "status": "draft"
     },
@@ -33,7 +28,9 @@
       "date": "2026-12-14T19:00:00+01:00",
       "type": "reel",
       "asset": "11-city-reel-1.mp4",
-      "platforms": ["instagram"],
+      "platforms": [
+        "instagram"
+      ],
       "caption": "The city got me goin insane 🗣️",
       "status": "draft"
     },
@@ -42,7 +39,9 @@
       "date": "2026-12-15T19:00:00+01:00",
       "type": "reel",
       "asset": "2-city-reel-3.mp4",
-      "platforms": ["instagram"],
+      "platforms": [
+        "instagram"
+      ],
       "caption": "Back 2 the city again 🏙️",
       "status": "draft"
     }

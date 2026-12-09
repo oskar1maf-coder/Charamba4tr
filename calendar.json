@@ -57,7 +57,7 @@
       ],
       "caption": "So many options 🗣️",
       "status": "approved",
-      "grid": true,
+      "grid": false,
       "tiktok_status": "scheduled",
       "tiktok_date": "2026-12-16T18:30:00+01:00"
     },
@@ -102,7 +102,7 @@
       ],
       "caption": "Tap inn ⚡",
       "status": "approved",
-      "grid": true,
+      "grid": false,
       "tiktok_status": "scheduled",
       "tiktok_date": "2026-12-22T19:00:00+01:00"
     },
@@ -450,7 +450,7 @@
       ],
       "caption": "The City out now, go streeeam ⚡",
       "status": "approved",
-      "grid": true,
+      "grid": false,
       "tiktok_status": "approved",
       "tiktok_date": "2027-02-21T20:00:00+01:00"
     },

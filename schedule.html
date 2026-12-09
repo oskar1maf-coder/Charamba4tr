@@ -3,75 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Charamba – Schedule</title>
+<title>Charamba – Planner</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--bg:#0b0a14;--card:#151329;--line:#2f2b5c;--text:#eeedfa;--muted:#a9a6c9;--accent:#9b8cff}
+:root{--bg:#0b0a14;--card:#151329;--line:#2f2b5c;--text:#eeedfa;--muted:#a9a6c9;--accent:#9b8cff;--ok:#7ee2a6}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);padding:20px 16px 40px;max-width:720px;margin:0 auto}
-h1{font-size:24px;font-weight:800}
-.sub{color:var(--muted);font-size:13px;margin:4px 0 18px}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.day{margin:22px 0 10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.post{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.post video,.post img{width:92px;height:164px;object-fit:cover;border-radius:9px;background:#000;flex:none}
-.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.time{font-size:20px;font-weight:800}
-.cap{font-size:15px;line-height:1.35}
-.file{font-size:12px;color:var(--muted);word-break:break-all}
-.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;width:max-content}
-.draft{background:#2a2840;color:#c7c4e6}
-.approved{background:#1d3b2a;color:#7ee2a6}
-.publishing{background:#3b3315;color:#f2d06b}
-.posted{background:#1f2f4a;color:#8cb8ff}
-.failed{background:#4a1f26;color:#ff8c9a}
-.err{font-size:12px;color:#ff8c9a}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);max-width:520px;margin:0 auto;padding-bottom:110px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.tabs{position:sticky;top:0;z-index:5;display:flex;background:rgba(11,10,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:14px 0;font-weight:700;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--text);border-color:var(--text)}
+.view{display:none}.view.on{display:block}
+/* profile */
+.prof{display:flex;align-items:center;gap:22px;padding:18px 16px 10px}
+.pic{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--card);flex:none;border:2px solid var(--line)}
+.stats{display:flex;flex:1;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:18px}.stats span{font-size:13px;color:var(--muted)}
+.uname{padding:0 16px;font-weight:700}.bio{padding:2px 16px 12px;font-size:14px;white-space:pre-line;color:#d8d6ee}
+.hint{margin:0 16px 12px;padding:10px 12px;font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:10px;line-height:1.4}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tile{position:relative;aspect-ratio:3/4;background:#16142a;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.plan{outline:2px solid var(--accent);outline-offset:-2px}
+.tile.sel{outline:3px solid #fff;outline-offset:-3px}
+.tile.sel img{opacity:.6}
+.tag{position:absolute;left:5px;top:5px;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.7)}
+.tag.approved{color:var(--ok)}
+.date{position:absolute;left:5px;bottom:5px;font-size:11px;font-weight:700;text-shadow:0 1px 4px #000}
+.eye{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.65);font-size:14px;display:grid;place-items:center}
+.live{position:absolute;right:6px;top:6px;font-size:13px;text-shadow:0 1px 4px #000}
+.sec{margin:22px 16px 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:0 16px 4px}
+.strip .tile{width:92px;flex:none;border-radius:8px}
+.empty{padding:0 16px;color:var(--muted);font-size:14px}
+/* schedule list */
+.post{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 16px 10px}
+.post img{width:72px;height:96px;object-fit:cover;border-radius:8px;flex:none;background:#000}
+.post .i{display:flex;flex-direction:column;gap:5px;min-width:0}
+.time{font-weight:800}.cap{font-size:14px;line-height:1.35}
+.chip{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;width:max-content}
+.draft{background:#2a2840;color:#c7c4e6}.approved{background:#1d3b2a;color:var(--ok)}.publishing{background:#3b3315;color:#f2d06b}.posted{background:#1f2f4a;color:#8cb8ff}.failed{background:#4a1f26;color:#ff8c9a}
+.small{font-size:12px;color:var(--muted)}
 a{color:var(--accent)}
-.empty{color:var(--muted);padding:30px 0}
+/* save bar */
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,10,20,.96);border-top:1px solid var(--line);display:none}
+.bar.on{display:block}
+.bar .in{max-width:488px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .msg{flex:1;font-size:13px;color:var(--muted)}
+.btn{padding:11px 14px;border-radius:10px;font-weight:800}
+.btn.p{background:var(--accent);color:#0e0b24}.btn.s{border:1px solid var(--line)}
+#out{display:none;width:calc(100% - 32px);margin:10px 16px;height:120px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px}
 </style>
 </head>
 <body>
-<h1>Charamba – Schedule</h1>
-<p class="sub" id="sub">Loading…</p>
-<div class="legend">
-  <span class="chip draft">draft · not approved</span>
-  <span class="chip approved">approved · will post</span>
-  <span class="chip posted">posted</span>
-  <span class="chip failed">failed</span>
-</div>
-<div id="list"></div>
+<nav class="tabs"><button class="on" data-v="grid">Grid</button><button data-v="list">Schedule</button></nav>
+
+<section class="view on" id="grid">
+  <div class="prof"><img class="pic" id="pic" alt=""><div class="stats"><div><b id="n">–</b><span>posts</span></div><div><b id="fr">–</b><span>followers</span></div><div><b id="fg">–</b><span>following</span></div></div></div>
+  <p class="uname" id="un">charamba4tr</p>
+  <p class="bio" id="bio"></p>
+  <p class="hint">Purple tiles are planned. <b>Tap two planned tiles to swap them</b> (they swap posting times). Tap 👁 to take a post off the grid; it stays in the Reels tab. Then press <b>Copy for Claude</b> and paste it in the chat.</p>
+  <div class="grid" id="g"></div>
+  <p class="sec">Reels tab only</p>
+  <div class="strip" id="ro"></div>
+</section>
+
+<section class="view" id="list"><div id="l" style="padding-top:12px"></div></section>
+
+<textarea id="out" readonly></textarea>
+<div class="bar" id="bar"><div class="in"><span class="msg" id="msg"></span><button class="btn s" id="undo">Reset</button><button class="btn p" id="copy">Copy for Claude</button></div></div>
+
 <script>
-const SRC = "https://raw.githubusercontent.com/oskar1maf-coder/Charamba4tr/main/calendar.json";
-const fmtDay = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Copenhagen',weekday:'long',day:'numeric',month:'long'});
-const fmtTime = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Copenhagen',hour:'2-digit',minute:'2-digit'});
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-fetch(SRC + "?t=" + Date.now()).then(r => r.json()).then(cal => {
-  const posts = [...cal.posts].sort((a,b) => new Date(a.date) - new Date(b.date));
-  const now = new Date();
-  const upcoming = posts.filter(p => new Date(p.date) >= now && p.status !== 'posted').length;
-  document.getElementById('sub').textContent = `${posts.length} posts · ${upcoming} upcoming · updated ${fmtTime.format(now)}`;
-  const list = document.getElementById('list');
-  if (!posts.length) { list.innerHTML = '<p class="empty">Nothing scheduled.</p>'; return; }
-  let lastDay = '';
-  for (const p of posts) {
-    const d = new Date(p.date), day = fmtDay.format(d);
-    if (day !== lastDay) { list.insertAdjacentHTML('beforeend', `<p class="day">${esc(day)}</p>`); lastDay = day; }
-    const media = p.type === 'photo'
-      ? `<img src="${esc(p.asset)}" alt="" loading="lazy">`
-      : `<video src="${esc(p.asset)}#t=0.5" preload="metadata" muted playsinline controls></video>`;
-    list.insertAdjacentHTML('beforeend', `
-      <div class="post">${media}
-        <div class="info">
-          <span class="time">${fmtTime.format(d)}</span>
-          <span class="chip ${esc(p.status)}">${esc(p.status)}</span>
-          <span class="cap">${esc(p.caption)}</span>
-          <span class="file">${esc(p.asset)}</span>
-          ${p.permalink ? `<a href="${esc(p.permalink)}">View on Instagram</a>` : ''}
-          ${p.error ? `<span class="err">${esc(p.error)}</span>` : ''}
-        </div>
-      </div>`);
+const CAL="https://raw.githubusercontent.com/oskar1maf-coder/Charamba4tr/main/calendar.json";
+const tz={timeZone:'Europe/Copenhagen'};
+const fD=new Intl.DateTimeFormat('en-GB',{...tz,weekday:'short',day:'numeric',month:'short'});
+const fT=new Intl.DateTimeFormat('en-GB',{...tz,hour:'2-digit',minute:'2-digit'});
+const fL=new Intl.DateTimeFormat('en-GB',{...tz,weekday:'long',day:'numeric',month:'long'});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const thumb=p=>p.type==='photo'?p.asset:'posters/'+p.asset.replace(/\.mp4$/,'.jpg');
+let orig=[],plan=[],snap={profile:{},posts:[]},sel=null;
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button,.view').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.v).classList.add('on');});
+
+const pending=p=>!['posted','publishing'].includes(p.status);
+
+function render(){
+  const P=snap.profile;
+  if(P.picture)document.getElementById('pic').src=P.picture;
+  document.getElementById('un').textContent=P.username||'charamba4tr';
+  document.getElementById('bio').textContent=[P.name,P.biography].filter(Boolean).join('\n');
+  const onGrid=plan.filter(p=>pending(p)&&p.grid!==false).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  document.getElementById('n').textContent=(P.media_count||0)+onGrid.length;
+  document.getElementById('fr').textContent=P.followers_count??'–';
+  document.getElementById('fg').textContent=P.follows_count??'–';
+  const g=document.getElementById('g');
+  g.innerHTML=onGrid.map(p=>`<div class="tile plan${sel===p.id?' sel':''}" data-id="${esc(p.id)}">
+      <img src="${esc(thumb(p))}" alt="" loading="lazy">
+      <span class="tag ${esc(p.status)}">${p.status==='approved'?'APPROVED':'PLANNED'}</span>
+      <button class="eye" data-eye="${esc(p.id)}" title="Take off grid">👁</button>
+      <span class="date">${esc(fD.format(new Date(p.date)))} ${esc(fT.format(new Date(p.date)))}</span></div>`).join('')
+    +snap.posts.filter(p=>p.on_grid).map(p=>`<a class="tile" href="${esc(p.permalink)}">${p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy">`:''}${p.type==='REELS'?'<span class="live">▶</span>':''}</a>`).join('');
+  const off=plan.filter(p=>pending(p)&&p.grid===false).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  document.getElementById('ro').innerHTML=off.length?off.map(p=>`<div class="tile plan" data-on="${esc(p.id)}"><img src="${esc(thumb(p))}" alt="" loading="lazy"><span class="tag">TAP = GRID</span><span class="date">${esc(fD.format(new Date(p.date)))}</span></div>`).join(''):'<p class="empty">None. Every planned post goes on the grid.</p>';
+  // schedule list
+  let last='',h='';
+  for(const p of [...plan].sort((a,b)=>new Date(a.date)-new Date(b.date))){
+    const d=new Date(p.date),day=fL.format(d);
+    if(day!==last){h+=`<p class="sec">${esc(day)}</p>`;last=day;}
+    h+=`<div class="post"><img src="${esc(thumb(p))}" alt="" loading="lazy"><div class="i"><span class="time">${esc(fT.format(d))}</span><span class="chip ${esc(p.status)}">${esc(p.status)}</span><span class="cap">${esc(p.caption)}</span><span class="small">${p.grid===false?'Reels tab only':'On grid'} · ${esc(p.asset)}</span>${p.permalink?`<a href="${esc(p.permalink)}">View on Instagram</a>`:''}</div></div>`;
   }
-}).catch(() => { document.getElementById('sub').textContent = "Couldn't load the schedule. Try again in a minute."; });
+  document.getElementById('l').innerHTML=h||'<p class="empty">Nothing scheduled.</p>';
+  const ch=changes();
+  document.getElementById('bar').classList.toggle('on',ch.length>0);
+  document.getElementById('msg').textContent=ch.length+(ch.length===1?' change':' changes');
+}
+
+function changes(){
+  return plan.filter(p=>{const o=orig.find(x=>x.id===p.id);return o&&(o.date!==p.date||(o.grid!==false)!==(p.grid!==false));});
+}
+
+document.addEventListener('click',e=>{
+  const eye=e.target.closest('[data-eye]');
+  if(eye){e.stopPropagation();const p=plan.find(x=>x.id===eye.dataset.eye);p.grid=false;sel=null;render();return;}
+  const on=e.target.closest('[data-on]');
+  if(on){const p=plan.find(x=>x.id===on.dataset.on);p.grid=true;render();return;}
+  const t=e.target.closest('.tile.plan[data-id]');
+  if(!t)return;
+  const id=t.dataset.id;
+  if(!sel){sel=id;}
+  else if(sel===id){sel=null;}
+  else{const a=plan.find(x=>x.id===sel),b=plan.find(x=>x.id===id);[a.date,b.date]=[b.date,a.date];sel=null;}
+  render();
+});
+
+document.getElementById('undo').onclick=()=>{plan=JSON.parse(JSON.stringify(orig));sel=null;render();};
+document.getElementById('copy').onclick=async()=>{
+  const lines=['Grid plan changes:'];
+  for(const p of [...plan].filter(pending).sort((a,b)=>new Date(a.date)-new Date(b.date))){
+    const o=orig.find(x=>x.id===p.id);if(!o)continue;
+    const moved=o.date!==p.date,flip=(o.grid!==false)!==(p.grid!==false);
+    if(!moved&&!flip)continue;
+    lines.push(`- ${p.id} (${p.asset}): ${fD.format(new Date(p.date))} ${fT.format(new Date(p.date))} · ${p.grid===false?'Reels tab only':'on grid'}`);
+  }
+  const txt=lines.join('\n'),out=document.getElementById('out');
+  out.value=txt;out.style.display='block';
+  try{await navigator.clipboard.writeText(txt);document.getElementById('msg').textContent='Copied. Paste it in the chat.';}
+  catch{out.select();document.getElementById('msg').textContent='Copy the text above and paste it in the chat.';}
+};
+
+Promise.all([
+  fetch(CAL+'?t='+Date.now()).then(r=>r.json()),
+  fetch('grid/grid.json?t='+Date.now()).then(r=>r.ok?r.json():{profile:{},posts:[]}).catch(()=>({profile:{},posts:[]}))
+]).then(([cal,g])=>{orig=cal.posts;plan=JSON.parse(JSON.stringify(orig));snap=g;render();})
+ .catch(()=>{document.getElementById('g').innerHTML='<p class="empty">Couldn\'t load. Try again in a minute.</p>';});
 </script>
 </body>
 </html>

@@ -54,7 +54,7 @@ a{color:var(--accent)}
 .d{position:relative;aspect-ratio:3/4;border-radius:7px;background:#121022;overflow:hidden;font-size:12px}
 .d.x{background:transparent}
 .d .num{position:absolute;left:4px;top:3px;font-weight:700;text-shadow:0 1px 3px #000;z-index:1}
-.d img{width:100%;height:100%;object-fit:cover;display:block}
+.d img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .d .cnt{position:absolute;right:3px;bottom:3px;font-size:10px;font-weight:800;background:rgba(0,0,0,.7);border-radius:6px;padding:1px 5px}
 .d.today{outline:2px solid var(--text);outline-offset:-2px}
 .d.s-approved{outline:2px solid var(--ok);outline-offset:-2px}
@@ -79,6 +79,19 @@ a{color:var(--accent)}
   .bar .in{max-width:1264px}
   #out{width:calc(100% - 56px);margin:10px 28px}
 }
+/* month drag */
+.plat{display:flex;gap:6px;justify-content:center;padding:0 12px 10px}
+.plat button{padding:7px 14px;border-radius:99px;font-weight:800;font-size:13px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.plat button.on{background:var(--accent);color:#0e0b24;border-color:var(--accent)}
+.d.has{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.d.lock::after{content:'🔒';position:absolute;right:3px;top:2px;font-size:10px}
+.d.drop{outline:3px dashed #fff!important;outline-offset:-3px;filter:brightness(1.3)}
+.d.past{opacity:.55}
+.d.lifted{opacity:.35}
+.ghost{position:fixed;z-index:50;width:56px;aspect-ratio:3/4;border-radius:8px;overflow:hidden;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.6);outline:2px solid var(--accent);transform:translate(-50%,-60%) scale(1.08)}
+.ghost img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#24203f;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:13px;z-index:60;display:none;max-width:90vw;text-align:center}
+.mh button.hot{background:var(--accent);color:#0e0b24}
 /* save bar */
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,10,20,.96);border-top:1px solid var(--line);display:none}
 .bar.on{display:block}
@@ -107,6 +120,8 @@ a{color:var(--accent)}
 <section class="view" id="month">
   <h2 class="dh">Calendar</h2>
   <div class="mh"><button id="prev" aria-label="Previous month">‹</button><b id="mt"></b><button id="next" aria-label="Next month">›</button></div>
+  <div class="plat"><button class="on" data-p="ig">Instagram</button><button data-p="tt">TikTok</button><button id="gear" title="Saving settings" aria-label="Saving settings">⚙</button></div>
+  <p class="hint" style="margin:0 16px 10px">Hold a day for a moment, then <b>drag it to another day</b>. The time stays the same. Instagram and TikTok move separately. 🔒 = already scheduled in TikTok.</p>
   <div class="cal" id="wd"></div>
   <div class="cal" id="cal"></div>
   <div id="dayl" style="margin-top:14px"></div>
@@ -115,8 +130,9 @@ a{color:var(--accent)}
 <section class="view" id="list"><h2 class="dh">All posts</h2><div id="l" style="padding-top:12px"></div></section>
 </main>
 
+<div class="toast" id="toast"></div>
 <textarea id="out" readonly></textarea>
-<div class="bar" id="bar"><div class="in"><span class="msg" id="msg"></span><button class="btn s" id="undo">Reset</button><button class="btn p" id="copy">Copy for Claude</button></div></div>
+<div class="bar" id="bar"><div class="in"><span class="msg" id="msg"></span><button class="btn s" id="undo">Reset</button><button class="btn p" id="save" style="display:none">Save</button><button class="btn p" id="copy">Copy for Claude</button></div></div>
 
 <script>
 const CAL="https://raw.githubusercontent.com/oskar1maf-coder/Charamba4tr/main/calendar.json";
@@ -158,7 +174,7 @@ function render(){
   for(const p of [...plan].sort((a,b)=>new Date(a.date)-new Date(b.date))){
     const d=new Date(p.date),day=fL.format(d);
     if(day!==last){h+=`<p class="sec">${esc(day)}</p>`;last=day;}
-    h+=`<div class="post"><img src="${esc(thumb(p))}" alt="" loading="lazy"><div class="i"><span class="time">${esc(fT.format(d))}</span><span class="chip ${esc(p.status)}">${esc(p.status)}</span><span class="cap">${esc(p.caption)}</span><span class="small">${p.grid===false?'Reels tab only':'On grid'} · ${esc(p.asset||p.note||'video not added yet')}</span>${p.permalink?`<a href="${esc(p.permalink)}">View on Instagram</a>`:''}</div></div>`;
+    h+=`<div class="post"><img src="${esc(thumb(p))}" alt="" loading="lazy"><div class="i"><span class="time">${esc(fT.format(d))}</span><span class="chip ${esc(p.status)}">${esc(p.status)}</span><span class="cap">${esc(p.caption)}</span><span class="small">${p.grid===false?'Reels tab only':'On grid'} · ${esc(p.asset||p.note||'video not added yet')}</span>${p.tiktok_date&&p.tiktok_date!==p.date?`<span class="small">TikTok: ${esc(fD.format(new Date(p.tiktok_date)))} ${esc(fT.format(new Date(p.tiktok_date)))}</span>`:''}${p.permalink?`<a href="${esc(p.permalink)}">View on Instagram</a>`:''}</div></div>`;
   }
   document.getElementById('l').innerHTML=h||'<p class="empty">Nothing scheduled.</p>';
   renderMonth();
@@ -170,12 +186,20 @@ function render(){
 // ---- month view ----
 const ymd=d=>new Intl.DateTimeFormat('en-CA',{...tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const today=ymd(new Date());
-let mY=+today.slice(0,4),mM=+today.slice(5,7),pick=null;
+let mY=+today.slice(0,4),mM=+today.slice(5,7),pick=null,platM='ig';
+const dk=p=>platM==='tt'?(p.tiktok_date||p.date):p.date;
+const locked=p=>platM==='tt'?['scheduled','posted'].includes(p.tiktok_status):['posted','publishing'].includes(p.status);
+const stOf=p=>platM==='tt'?(p.tiktok_status||'draft'):p.status;
+document.querySelectorAll('.plat button[data-p]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.plat button[data-p]').forEach(x=>x.classList.toggle('on',x===b));platM=b.dataset.p;pick=null;renderMonth();});
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3200);}
+function cphOffset(key){try{const f=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Copenhagen',timeZoneName:'longOffset'}).formatToParts(new Date(key+'T12:00:00Z')).find(x=>x.type==='timeZoneName').value.replace('GMT','');return f||'+00:00';}catch{return '+01:00';}}
+function moveTo(p,key){const field=platM==='tt'?'tiktok_date':'date';const cur=p[field]||p.date;const time=new Intl.DateTimeFormat('en-GB',{...tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(cur));p[field]=`${key}T${time}:00${cphOffset(key)}`;}
 document.getElementById('wd').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span>${x}</span>`).join('');
 document.getElementById('prev').onclick=()=>{if(--mM<1){mM=12;mY--;}pick=null;renderMonth();};
 document.getElementById('next').onclick=()=>{if(++mM>12){mM=1;mY++;}pick=null;renderMonth();};
 function dayItems(key){
-  const planned=plan.filter(p=>ymd(new Date(p.date))===key).map(p=>({img:thumb(p),status:p.status,date:p.date,p}));
+  const planned=plan.filter(p=>ymd(new Date(dk(p)))===key).map(p=>({img:thumb(p),status:stOf(p),date:dk(p),p}));
+  if(platM==='tt')return planned.sort((a,b)=>new Date(a.date)-new Date(b.date));
   const live=snap.posts.filter(p=>p.timestamp&&ymd(new Date(p.timestamp))===key&&!plan.some(q=>q.media_id===p.id)).map(p=>({img:p.thumb,status:'live',date:p.timestamp,live:p}));
   return [...planned,...live].sort((a,b)=>new Date(a.date)-new Date(b.date));
 }
@@ -186,21 +210,80 @@ function renderMonth(){
   for(let i=0;i<first;i++)h+='<div class="d x"></div>';
   for(let d=1;d<=days;d++){
     const key=`${mY}-${String(mM).padStart(2,'0')}-${String(d).padStart(2,'0')}`, it=dayItems(key);
-    const st=it.some(x=>x.status==='approved')?'s-approved':it.some(x=>x.status==='draft')?'s-draft':'';
-    h+=`<div class="d ${it.length?'has '+st:''} ${key===today?'today':''} ${key===pick?'pick':''}" data-day="${key}"><span class="num">${d}</span>${it[0]&&it[0].img?`<img src="${esc(it[0].img)}" alt="" loading="lazy">`:''}${it.length>1?`<span class="cnt">${it.length}</span>`:''}</div>`;
+    const st=it.some(x=>['approved','scheduled'].includes(x.status))?'s-approved':it.some(x=>x.status==='draft')?'s-draft':'';
+    const lk=it.length&&it.every(x=>!x.p||locked(x.p));
+    h+=`<div class="d ${it.length?'has '+st:''} ${lk?'lock':''} ${key<today?'past':''} ${key===today?'today':''} ${key===pick?'pick':''}" data-day="${key}"><span class="num">${d}</span>${it[0]&&it[0].img?`<img src="${esc(it[0].img)}" alt="" loading="lazy">`:''}${it.length>1?`<span class="cnt">${it.length}</span>`:''}</div>`;
   }
   document.getElementById('cal').innerHTML=h;
   const dl=document.getElementById('dayl');
-  if(!pick){dl.innerHTML='<p class="empty">Tap a day to see its posts. Purple = planned, green = approved.</p>';return;}
+  if(!pick){dl.innerHTML='<p class="empty">Tap a day to see its posts. Purple = planned, green = approved'+(platM==='tt'?' / scheduled in TikTok':'')+'.</p>';return;}
   const it=dayItems(pick);
   dl.innerHTML=`<p class="sec">${esc(fL.format(new Date(pick+'T12:00:00')))}</p>`+(it.length?it.map(x=>x.p
-    ?`<div class="post"><img src="${esc(x.img)}" alt=""><div class="i"><span class="time">${esc(fT.format(new Date(x.date)))}</span><span class="chip ${esc(x.status)}">${esc(x.status)}</span><span class="cap">${esc(x.p.caption)}</span><span class="small">${x.p.grid===false?'Reels tab only':'On grid'}</span></div></div>`
+    ?`<div class="post"><img src="${esc(x.img)}" alt=""><div class="i"><span class="time">${esc(fT.format(new Date(x.date)))}</span><span class="chip ${esc(x.status)}">${esc(x.status)}</span><span class="cap">${esc(x.p.caption)}</span><span class="small">${platM==='tt'?'TikTok':(x.p.grid===false?'Instagram · Reels tab only':'Instagram · on grid')}</span></div></div>`
     :`<div class="post"><img src="${esc(x.img)}" alt=""><div class="i"><span class="time">${esc(fT.format(new Date(x.date)))}</span><span class="chip posted">live</span><span class="cap">${esc(x.live.caption)}</span><a href="${esc(x.live.permalink)}">View on Instagram</a></div></div>`).join(''):'<p class="empty">Nothing this day.</p>');
 }
-document.getElementById('cal').addEventListener('click',e=>{const c=e.target.closest('.d.has');if(!c)return;pick=pick===c.dataset.day?null:c.dataset.day;renderMonth();});
+document.getElementById('cal').addEventListener('click',e=>{if(drag.justDropped)return;const c=e.target.closest('.d.has');if(!c)return;pick=pick===c.dataset.day?null:c.dataset.day;renderMonth();});
+
+// ---- drag a day onto another day (hold, then drag; works with finger and mouse) ----
+const drag={on:false,timer:null,p:null,from:null,ghost:null,sx:0,sy:0,over:null,flip:null,justDropped:false};
+const calEl=document.getElementById('cal');
+function startDrag(cell,x,y){
+  const it=dayItems(cell.dataset.day).filter(i=>i.p);
+  const p=it.find(i=>!locked(i.p));
+  if(!p){toast(platM==='tt'?'Already scheduled in TikTok. Ask Claude to move it.':'Already posted.');return;}
+  drag.on=true;drag.p=p.p;drag.from=cell;cell.classList.add('lifted');
+  const g=document.createElement('div');g.className='ghost';g.innerHTML=`<img src="${esc(p.img)}" alt="">`;document.body.appendChild(g);drag.ghost=g;moveGhost(x,y);
+  if(navigator.vibrate)navigator.vibrate(15);
+}
+function moveGhost(x,y){
+  if(!drag.ghost)return;drag.ghost.style.left=x+'px';drag.ghost.style.top=y+'px';
+  const el=document.elementFromPoint(x,y);const c=el&&el.closest('#cal .d:not(.x)');
+  if(drag.over&&drag.over!==c)drag.over.classList.remove('drop');
+  drag.over=c;if(c&&c!==drag.from)c.classList.add('drop');
+  const nb=el&&el.closest('#prev,#next');
+  document.querySelectorAll('.mh button').forEach(b=>b.classList.toggle('hot',b===nb));
+  if(nb&&!drag.flip){drag.flip=setTimeout(()=>{drag.flip=null;nb.click();},650);}
+  if(!nb&&drag.flip){clearTimeout(drag.flip);drag.flip=null;}
+}
+function endDrag(cancel){
+  clearTimeout(drag.timer);drag.timer=null;
+  if(!drag.on)return;
+  const c=drag.over,p=drag.p;
+  drag.ghost&&drag.ghost.remove();clearTimeout(drag.flip);drag.flip=null;
+  document.querySelectorAll('.d.drop,.d.lifted,.mh button.hot').forEach(e=>e.classList.remove('drop','lifted','hot'));
+  drag.on=false;drag.ghost=null;drag.over=null;drag.justDropped=true;setTimeout(()=>drag.justDropped=false,250);
+  if(cancel||!c||!p)return;
+  const key=c.dataset.day;
+  if(key===ymd(new Date(dk(p))))return;
+  if(key<today){toast("Can't move a post into the past.");return;}
+  moveTo(p,key);pick=key;
+  toast(`${platM==='tt'?'TikTok':'Instagram'}: ${p.asset?p.asset.replace('-city-reel-','-').replace('.mp4',''):'post'} → ${fD.format(new Date(dk(p)))} ${fT.format(new Date(dk(p)))}`);
+  render();
+}
+calEl.addEventListener('pointerdown',e=>{
+  const c=e.target.closest('.d.has');if(!c||e.button>0)return;
+  drag.sx=e.clientX;drag.sy=e.clientY;
+  const wait=e.pointerType==='mouse'?0:300;
+  drag.timer=setTimeout(()=>{drag.timer=null;if(e.pointerType==='mouse')return;startDrag(c,drag.sx,drag.sy);},wait||1e9);
+  drag.cell=c;drag.mouse=e.pointerType==='mouse';
+});
+window.addEventListener('pointermove',e=>{
+  if(drag.on){moveGhost(e.clientX,e.clientY);return;}
+  const d=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy);
+  if(drag.timer&&d>8){
+    if(drag.mouse){clearTimeout(drag.timer);drag.timer=null;startDrag(drag.cell,e.clientX,e.clientY);}
+    else{clearTimeout(drag.timer);drag.timer=null;}   // finger moved before the hold finished: it's a scroll
+  }
+});
+window.addEventListener('pointerup',()=>endDrag(false));
+window.addEventListener('pointercancel',()=>{if(!drag.on)endDrag(true);});
+// stop the page from scrolling while a post is being dragged
+window.addEventListener('touchmove',e=>{if(drag.on){e.preventDefault();const t=e.touches[0];moveGhost(t.clientX,t.clientY);}},{passive:false});
+window.addEventListener('touchend',()=>{if(drag.on)endDrag(false);});
+calEl.addEventListener('contextmenu',e=>{if(e.target.closest('.d.has'))e.preventDefault();});
 
 function changes(){
-  return plan.filter(p=>{const o=orig.find(x=>x.id===p.id);return o&&(o.date!==p.date||(o.grid!==false)!==(p.grid!==false));});
+  return plan.filter(p=>{const o=orig.find(x=>x.id===p.id);return o&&(o.date!==p.date||(o.tiktok_date||o.date)!==(p.tiktok_date||p.date)||(o.grid!==false)!==(p.grid!==false));});
 }
 
 document.addEventListener('click',e=>{
@@ -219,17 +302,46 @@ document.addEventListener('click',e=>{
 
 document.getElementById('undo').onclick=()=>{plan=JSON.parse(JSON.stringify(orig));sel=null;render();};
 document.getElementById('copy').onclick=async()=>{
-  const lines=['Grid plan changes:'];
-  for(const p of [...plan].filter(pending).sort((a,b)=>new Date(a.date)-new Date(b.date))){
+  const lines=['Planner changes:'];
+  for(const p of [...plan].sort((a,b)=>new Date(a.date)-new Date(b.date))){
     const o=orig.find(x=>x.id===p.id);if(!o)continue;
-    const moved=o.date!==p.date,flip=(o.grid!==false)!==(p.grid!==false);
-    if(!moved&&!flip)continue;
-    lines.push(`- ${p.id} (${p.asset||'no video yet'}): ${fD.format(new Date(p.date))} ${fT.format(new Date(p.date))} · ${p.grid===false?'Reels tab only':'on grid'}`);
+    const n=p.asset||'no video yet';
+    if(o.date!==p.date||(o.grid!==false)!==(p.grid!==false))lines.push(`- Instagram ${p.id} (${n}): ${fD.format(new Date(p.date))} ${fT.format(new Date(p.date))} · ${p.grid===false?'Reels tab only':'on grid'}`);
+    if((o.tiktok_date||o.date)!==(p.tiktok_date||p.date))lines.push(`- TikTok ${p.id} (${n}): ${fD.format(new Date(p.tiktok_date))} ${fT.format(new Date(p.tiktok_date))}`);
   }
   const txt=lines.join('\n'),out=document.getElementById('out');
   out.value=txt;out.style.display='block';
   try{await navigator.clipboard.writeText(txt);document.getElementById('msg').textContent='Copied. Paste it in the chat.';}
   catch{out.select();document.getElementById('msg').textContent='Copy the text above and paste it in the chat.';}
+};
+
+// ---- optional direct save: a GitHub key kept only on this phone/computer ----
+const REPO='oskar1maf-coder/Charamba4tr';
+let KEY='';try{KEY=localStorage.getItem('gh_key')||'';}catch{}
+function showSave(){document.getElementById('save').style.display=KEY?'':'none';document.getElementById('copy').style.display=KEY?'none':'';}
+showSave();
+document.getElementById('gear').onclick=()=>{
+  const v=prompt(KEY?'Saving straight to the schedule is on. Paste a new GitHub key, or leave empty and press OK to turn it off:':'Paste your GitHub key to save changes straight to the schedule (kept only on this device):','');
+  if(v===null)return;KEY=v.trim();try{KEY?localStorage.setItem('gh_key',KEY):localStorage.removeItem('gh_key');}catch{}
+  showSave();toast(KEY?'Saving is on.':'Saving is off. Use Copy for Claude.');
+};
+document.getElementById('save').onclick=async()=>{
+  const btn=document.getElementById('save'),msg=document.getElementById('msg');btn.disabled=true;msg.textContent='Saving…';
+  try{
+    const api=`https://api.github.com/repos/${REPO}/contents/calendar.json`,H={Authorization:'Bearer '+KEY,Accept:'application/vnd.github+json'};
+    const r=await fetch(api+'?ref=main&t='+Date.now(),{headers:H,cache:'no-store'});if(!r.ok)throw new Error(r.status===401||r.status===403?'key':'load');
+    const f=await r.json();const cur=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,'')))));
+    let n=0;
+    for(const p of changes()){const q=cur.posts.find(x=>x.id===p.id);if(!q)continue;
+      if(['posted','publishing'].includes(q.status)&&q.date!==p.date)continue;
+      if(q.tiktok_status==='scheduled'&&(q.tiktok_date||q.date)!==(p.tiktok_date||p.date))continue;
+      q.date=p.date;q.grid=p.grid;if(p.tiktok_date)q.tiktok_date=p.tiktok_date;n++;}
+    const body=JSON.stringify(cur,null,2)+'\n';
+    const put=await fetch(api,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:'Planner: move '+n+' post(s)',content:btoa(unescape(encodeURIComponent(body))),sha:f.sha,branch:'main'})});
+    if(!put.ok)throw new Error(put.status===409?'busy':put.status===401||put.status===403?'key':'save');
+    orig=JSON.parse(JSON.stringify(cur.posts));plan=JSON.parse(JSON.stringify(orig));render();toast('Saved ✓ The schedule is updated.');
+  }catch(e){msg.textContent=e.message==='key'?'Key not accepted. Tap ⚙ to fix it.':e.message==='busy'?'Schedule just changed. Press Save again.':'Couldn\'t save. Try again.';}
+  btn.disabled=false;
 };
 
 Promise.all([

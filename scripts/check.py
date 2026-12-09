@@ -24,6 +24,12 @@ try:
     print(f"INFO token belongs to: {me.get('name')} ({me.get('id')})")
 except GraphError as e:
     print(f"..  me: {e}")
+for path, fields in (("me/assigned_instagram_accounts", None), ("me/accounts", "name,instagram_business_account{id,username}")):
+    try:
+        r = get(path, **({"fields": fields} if fields else {}))
+        print(f"INFO {path}: {r.get('data')}")
+    except GraphError as e:
+        print(f"..  {path}: {e.error.get('message', e)}")
 
 ok = True
 try:

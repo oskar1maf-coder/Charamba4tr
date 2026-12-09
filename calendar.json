@@ -1,5 +1,5 @@
 {
-  "_readme": "Posts go out automatically when status is \"approved\" and the date has passed (checked every 15 minutes). Status flow: draft -> approved -> publishing -> posted (or failed). Only Charamba approves. Times are Copenhagen time. \"grid\": false keeps a reel off the main profile grid (Reels tab only); default true.",
+  "_readme": "Posts go out automatically when status is \"approved\" and the date has passed (checked every 15 minutes). Status flow: draft -> approved -> publishing -> posted (or failed). Only Charamba approves. Times are Copenhagen time. \"grid\": false keeps a reel off the main profile grid (Reels tab only); default true. Posts with \"status\": \"placeholder\" have no video yet and are never published.",
   "posts": [
     {
       "id": "w1-01",
@@ -42,6 +42,369 @@
       "date": "2026-12-15T19:00:00+01:00",
       "type": "reel",
       "asset": "2-city-reel-3.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Back 2 the city again 🏙️",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-01",
+      "date": "2026-12-16T18:30:00+01:00",
+      "type": "reel",
+      "asset": "15-city-reel-2.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "So many options 🗣️",
+      "status": "draft",
+      "grid": true
+    },
+    {
+      "id": "tc-02",
+      "date": "2026-12-20T20:00:00+01:00",
+      "type": "reel",
+      "asset": "17-city-reel-6.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Always end up goin back.. 🏙️",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-03",
+      "date": "2026-12-21T19:00:00+01:00",
+      "type": "reel",
+      "asset": "6-city-reel-4.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Peace 4 the mind...",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-04",
+      "date": "2026-12-22T19:00:00+01:00",
+      "type": "reel",
+      "asset": "14-city-reel-3.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Tap inn ⚡",
+      "status": "draft",
+      "grid": true
+    },
+    {
+      "id": "tc-05",
+      "date": "2026-12-23T18:30:00+01:00",
+      "type": "reel",
+      "asset": "18-city-reel-3.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "One step at a time. Steadyy.",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "bnp-bts",
+      "date": "2026-12-26T19:00:00+01:00",
+      "type": "reel",
+      "asset": null,
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Business n Pleasure. 31.12 ⚡",
+      "status": "placeholder",
+      "grid": false,
+      "note": "BTS from the Business n Pleasure shoot, video not added yet"
+    },
+    {
+      "id": "bnp-mv",
+      "date": "2026-12-31T18:00:00+01:00",
+      "type": "reel",
+      "asset": null,
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "caption": "Business n Pleasure out now ⚡",
+      "status": "placeholder",
+      "grid": true,
+      "note": "Full music video. Instagram Reel + YouTube, video not added yet"
+    },
+    {
+      "id": "tc-06",
+      "date": "2027-01-10T20:00:00+01:00",
+      "type": "reel",
+      "asset": "11-city-reel-5.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Soon as i leave.. 🏙️",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-07",
+      "date": "2027-01-12T19:00:00+01:00",
+      "type": "reel",
+      "asset": "8-city-reel-1.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "We keep goin.",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-08",
+      "date": "2027-01-13T18:30:00+01:00",
+      "type": "reel",
+      "asset": "2-city-reel-2.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Ain't tryna play it safe 🗣️",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-09",
+      "date": "2027-01-17T20:00:00+01:00",
+      "type": "reel",
+      "asset": "15-city-reel-3.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Cph on my mind 🏙️",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-10",
+      "date": "2027-01-19T19:00:00+01:00",
+      "type": "reel",
+      "asset": "11-city-reel-4.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Had 2 take it out of town..",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-11",
+      "date": "2027-01-20T18:30:00+01:00",
+      "type": "reel",
+      "asset": "6-city-reel-6.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Can't stay away 🏙️",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-12",
+      "date": "2027-01-24T20:00:00+01:00",
+      "type": "reel",
+      "asset": "12-city-reel-5-blue.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Based on true events.",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-13",
+      "date": "2027-01-26T19:00:00+01:00",
+      "type": "reel",
+      "asset": "5-city-reel-3.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "The City, link in bio ⚡",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-14",
+      "date": "2027-01-27T18:30:00+01:00",
+      "type": "reel",
+      "asset": "17-city-reel-2.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Pull up in a Wraith 🗣️",
+      "status": "draft",
+      "grid": true
+    },
+    {
+      "id": "tc-15",
+      "date": "2027-01-31T20:00:00+01:00",
+      "type": "reel",
+      "asset": "9-city-reel-6.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Lesgoo. Stream The City",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-16",
+      "date": "2027-02-02T19:00:00+01:00",
+      "type": "reel",
+      "asset": "8-city-reel-4.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Just getting started tbh.",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-17",
+      "date": "2027-02-03T18:30:00+01:00",
+      "type": "reel",
+      "asset": "6-city-reel-5.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Every time i leave.. 🏙️",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-18",
+      "date": "2027-02-07T20:00:00+01:00",
+      "type": "reel",
+      "asset": "11-city-reel-3.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Thx for the love on The City, love.",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-19",
+      "date": "2027-02-09T19:00:00+01:00",
+      "type": "reel",
+      "asset": "4-city-reel-4.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "What i speak on the mic 🗣️",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-20",
+      "date": "2027-02-10T18:30:00+01:00",
+      "type": "reel",
+      "asset": "16-city-reel-5.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Shot this one with the bros ⚡",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-21",
+      "date": "2027-02-14T20:00:00+01:00",
+      "type": "reel",
+      "asset": "15-city-reel-6.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Always back 2 Cph 🏙️",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-22",
+      "date": "2027-02-16T19:00:00+01:00",
+      "type": "reel",
+      "asset": "8-city-reel-5.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Steadyy.",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-23",
+      "date": "2027-02-17T18:30:00+01:00",
+      "type": "reel",
+      "asset": "6-city-reel-1.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Which moves 2 make..",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-24",
+      "date": "2027-02-21T20:00:00+01:00",
+      "type": "reel",
+      "asset": "2-city-reel-6.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "The City out now, go streeeam ⚡",
+      "status": "draft",
+      "grid": true
+    },
+    {
+      "id": "tc-25",
+      "date": "2027-02-23T19:00:00+01:00",
+      "type": "reel",
+      "asset": "18-city-reel-6.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "If u dont know now u know, love.",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-26",
+      "date": "2027-02-24T18:30:00+01:00",
+      "type": "reel",
+      "asset": "11-city-reel-6.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "End up goin back 🏙️",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-27",
+      "date": "2027-02-28T20:00:00+01:00",
+      "type": "reel",
+      "asset": "8-city-reel-3.mp4",
+      "platforms": [
+        "instagram"
+      ],
+      "caption": "Lesgoo ⚡",
+      "status": "draft",
+      "grid": false
+    },
+    {
+      "id": "tc-28",
+      "date": "2027-03-02T19:00:00+01:00",
+      "type": "reel",
+      "asset": "6-city-reel-3.mp4",
       "platforms": [
         "instagram"
       ],

@@ -61,6 +61,24 @@ a{color:var(--accent)}
 .d.s-draft{outline:2px solid var(--accent);outline-offset:-2px}
 .d.pick{outline:3px solid #fff;outline-offset:-3px}
 .d.has{cursor:pointer}
+.dh{display:none}
+@media (hover:hover){.tile.plan,.d.has{cursor:pointer;transition:transform .15s,filter .15s}.tile.plan:hover,.d.has:hover{filter:brightness(1.15);transform:scale(1.02)}.tabs button:hover{color:var(--text)}}
+@media (min-width:1000px){
+  body{max-width:1320px;padding:0 28px 110px}
+  .tabs{display:none}
+  .wrap{display:grid;grid-template-columns:470px 1fr;grid-template-areas:"grid month" "grid list";gap:28px;align-items:start;padding-top:28px}
+  .view{display:block!important;background:#100e1f;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding-bottom:16px}
+  #grid{grid-area:grid;position:sticky;top:20px}
+  #month{grid-area:month}#list{grid-area:list}
+  .dh{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:18px 18px 0}
+  #month .cal{padding:0 16px;gap:6px}
+  .mh{padding:12px 16px}
+  #list .post,#month .post{margin:0 16px 10px}
+  #l{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  #l .sec{grid-column:1/-1}
+  .bar .in{max-width:1264px}
+  #out{width:calc(100% - 56px);margin:10px 28px}
+}
 /* save bar */
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,10,20,.96);border-top:1px solid var(--line);display:none}
 .bar.on{display:block}
@@ -74,7 +92,9 @@ a{color:var(--accent)}
 <body>
 <nav class="tabs"><button class="on" data-v="grid">Grid</button><button data-v="month">Month</button><button data-v="list">Schedule</button></nav>
 
+<main class="wrap">
 <section class="view on" id="grid">
+  <h2 class="dh">Grid preview</h2>
   <div class="prof"><img class="pic" id="pic" alt=""><div class="stats"><div><b id="n">–</b><span>posts</span></div><div><b id="fr">–</b><span>followers</span></div><div><b id="fg">–</b><span>following</span></div></div></div>
   <p class="uname" id="un">charamba4tr</p>
   <p class="bio" id="bio"></p>
@@ -85,13 +105,15 @@ a{color:var(--accent)}
 </section>
 
 <section class="view" id="month">
+  <h2 class="dh">Calendar</h2>
   <div class="mh"><button id="prev" aria-label="Previous month">‹</button><b id="mt"></b><button id="next" aria-label="Next month">›</button></div>
   <div class="cal" id="wd"></div>
   <div class="cal" id="cal"></div>
   <div id="dayl" style="margin-top:14px"></div>
 </section>
 
-<section class="view" id="list"><div id="l" style="padding-top:12px"></div></section>
+<section class="view" id="list"><h2 class="dh">All posts</h2><div id="l" style="padding-top:12px"></div></section>
+</main>
 
 <textarea id="out" readonly></textarea>
 <div class="bar" id="bar"><div class="in"><span class="msg" id="msg"></span><button class="btn s" id="undo">Reset</button><button class="btn p" id="copy">Copy for Claude</button></div></div>

@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Charamba4tr – TikTok connected</title><style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#0d0b1a;color:#e8e6f5;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.55}h1{font-weight:600}a{color:#9d8cff}code{background:#1b1830;padding:10px 12px;display:block;word-break:break-all;border-radius:8px;font-size:15px}button{margin-top:12px;padding:10px 16px;border:0;border-radius:8px;background:#6b5cff;color:#fff;font-size:15px}</style></head><body>
+<h1 id="h">Connecting TikTok…</h1><div id="out"></div>
+<script>
+const q=new URLSearchParams(location.search),c=q.get('code'),e=q.get('error'),o=document.getElementById('out'),h=document.getElementById('h');
+if(c){h.textContent='Almost done';o.innerHTML='<p>Copy this code and paste it in GitHub as described (it works for a few minutes, only once):</p><code id="c"></code><button id="b">Copy code</button>';
+document.getElementById('c').textContent=c;document.getElementById('b').onclick=()=>{navigator.clipboard.writeText(c).then(()=>{document.getElementById('b').textContent='Copied ✓'})};}
+else{h.textContent='Not connected';o.textContent=e?('TikTok said: '+e+' '+(q.get('error_description')||'')):'No code received. Start again from the connect link.';}
+</script></body></html>

@@ -10,7 +10,8 @@
         "instagram"
       ],
       "caption": "I been goin fast 4 a while... The City – Charamba",
-      "status": "draft"
+      "status": "draft",
+      "grid": false
     },
     {
       "id": "w1-03",
@@ -21,7 +22,8 @@
         "instagram"
       ],
       "caption": "The City out now, go save it, love ⚡",
-      "status": "draft"
+      "status": "draft",
+      "grid": false
     },
     {
       "id": "w1-04",
@@ -32,7 +34,8 @@
         "instagram"
       ],
       "caption": "The city got me goin insane 🗣️",
-      "status": "draft"
+      "status": "draft",
+      "grid": false
     },
     {
       "id": "w1-05",
@@ -43,7 +46,8 @@
         "instagram"
       ],
       "caption": "Back 2 the city again 🏙️",
-      "status": "draft"
+      "status": "draft",
+      "grid": false
     }
   ]
 }

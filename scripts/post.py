@@ -80,8 +80,11 @@ def create_container(p):
     params = dict(media_type="REELS", video_url=public_url(p["asset"]),
                   caption=caption,
                   share_to_feed="true" if p.get("grid", True) else "false")
-    if CONFIG.get("audio_name"):
-        params["audio_name"] = CONFIG["audio_name"]
+    audio = p.get("audio_name", CONFIG.get("audio_name"))
+    if audio:
+        params["audio_name"] = audio
+    if p.get("thumb_offset") is not None:
+        params["thumb_offset"] = str(p["thumb_offset"])
     try:
         return post(f"{IG_ID}/media", **params)["id"]
     except GraphError as e:

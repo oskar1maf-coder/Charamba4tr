@@ -68,11 +68,14 @@
         "tiktok"
       ],
       "caption": "So many options 🗣️",
-      "status": "publishing",
+      "status": "posted",
       "grid": false,
       "tiktok_status": "scheduled",
       "tiktok_date": "2026-12-16T18:30:00+01:00",
-      "publishing_started": "2026-12-18T17:53:56+00:00"
+      "publishing_started": "2026-12-18T17:53:56+00:00",
+      "posted_at": "2026-12-18T17:54:42+00:00",
+      "media_id": "18109047740555820",
+      "permalink": "https://www.instagram.com/reel/DhGVgT3BjCA/"
     },
     {
       "id": "tc-02",

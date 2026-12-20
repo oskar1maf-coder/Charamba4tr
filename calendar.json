@@ -87,10 +87,11 @@
         "tiktok"
       ],
       "caption": "Always end up goin back.. 🏙️",
-      "status": "approved",
+      "status": "publishing",
       "grid": false,
       "tiktok_status": "scheduled",
-      "tiktok_date": "2026-12-20T20:00:00+01:00"
+      "tiktok_date": "2026-12-20T20:00:00+01:00",
+      "publishing_started": "2026-12-20T19:10:48+00:00"
     },
     {
       "id": "tc-03",

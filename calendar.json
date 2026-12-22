@@ -125,10 +125,11 @@
         "tiktok"
       ],
       "caption": "Tap inn ⚡",
-      "status": "approved",
+      "status": "publishing",
       "grid": false,
       "tiktok_status": "scheduled",
-      "tiktok_date": "2026-12-22T19:00:00+01:00"
+      "tiktok_date": "2026-12-22T19:00:00+01:00",
+      "publishing_started": "2026-12-22T18:28:49+00:00"
     },
     {
       "id": "tc-05",

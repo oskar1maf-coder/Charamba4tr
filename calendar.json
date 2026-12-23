@@ -144,11 +144,14 @@
         "tiktok"
       ],
       "caption": "Steadyy",
-      "status": "publishing",
+      "status": "posted",
       "grid": false,
       "tiktok_status": "scheduled",
       "tiktok_date": "2026-12-23T18:30:00+01:00",
-      "publishing_started": "2026-12-23T17:35:29+00:00"
+      "publishing_started": "2026-12-23T17:35:29+00:00",
+      "posted_at": "2026-12-23T17:37:01+00:00",
+      "media_id": "18134577329476358",
+      "permalink": "https://www.instagram.com/reel/DhTLd6Ih0AB/"
     },
     {
       "id": "bnp-bts",

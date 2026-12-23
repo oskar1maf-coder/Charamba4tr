@@ -79,6 +79,8 @@ a{color:var(--accent)}
   .bar .in{max-width:1264px}
   #out{width:calc(100% - 56px);margin:10px 28px}
 }
+/* people */
+.pb{display:flex;gap:6px;margin-top:2px}.pb button{font-size:12px;font-weight:700;padding:5px 9px;border-radius:99px;background:#24203f;color:var(--text);border:1px solid var(--line)}
 /* month drag */
 .plat{display:flex;gap:6px;justify-content:center;padding:0 12px 10px}
 .plat button{padding:7px 14px;border-radius:99px;font-weight:800;font-size:13px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
@@ -142,7 +144,10 @@ const fT=new Intl.DateTimeFormat('en-GB',{...tz,hour:'2-digit',minute:'2-digit'}
 const fL=new Intl.DateTimeFormat('en-GB',{...tz,weekday:'long',day:'numeric',month:'long'});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 160"><rect width="90" height="160" fill="#1b1830"/><text x="45" y="84" fill="#9d8cff" font-family="sans-serif" font-size="11" text-anchor="middle">coming</text></svg>');
-const thumb=p=>!p.asset?PH:p.type==='photo'?p.asset:'posters/'+p.asset.replace(/\.mp4$/,'.jpg');
+const first=p=>p.type==='carousel'?(p.assets||[])[0]:p.asset;
+const thumb=p=>{const a=first(p);return !a?PH:/\.(jpe?g|png|webp)$/i.test(a)?a:'posters/'+a.replace(/\.mp4$/,'.jpg');};
+const peopleLine=p=>[(p.tags||[]).length?'👤 '+p.tags.map(t=>'@'+t.replace(/^@/,'')).join(' '):'',(p.collaborators||[]).length?'🤝 '+p.collaborators.map(t=>'@'+t.replace(/^@/,'')).join(' '):''].filter(Boolean).join(' · ');
+const peopleBtns=p=>['posted','publishing'].includes(p.status)?'':`<span class="pb"><button data-tag="${esc(p.id)}">👤 Tag people</button><button data-collab="${esc(p.id)}">🤝 Collab</button></span>`;
 let orig=[],plan=[],snap={profile:{},posts:[]},sel=null;
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
@@ -174,7 +179,7 @@ function render(){
   for(const p of [...plan].sort((a,b)=>new Date(a.date)-new Date(b.date))){
     const d=new Date(p.date),day=fL.format(d);
     if(day!==last){h+=`<p class="sec">${esc(day)}</p>`;last=day;}
-    h+=`<div class="post"><img src="${esc(thumb(p))}" alt="" loading="lazy"><div class="i"><span class="time">${esc(fT.format(d))}</span><span class="chip ${esc(p.status)}">${esc(p.status)}</span><span class="cap">${esc(p.caption)}</span><span class="small">${p.grid===false?'Reels tab only':'On grid'} · ${esc(p.asset||p.note||'video not added yet')}</span>${p.tiktok_date&&p.tiktok_date!==p.date?`<span class="small">TikTok: ${esc(fD.format(new Date(p.tiktok_date)))} ${esc(fT.format(new Date(p.tiktok_date)))}</span>`:''}${p.permalink?`<a href="${esc(p.permalink)}">View on Instagram</a>`:''}</div></div>`;
+    h+=`<div class="post"><img src="${esc(thumb(p))}" alt="" loading="lazy"><div class="i"><span class="time">${esc(fT.format(d))}</span><span class="chip ${esc(p.status)}">${esc(p.status)}</span><span class="cap">${esc(p.caption)}</span><span class="small">${p.grid===false&&p.type!=='carousel'&&p.type!=='photo'?'Reels tab only':'On grid'} · ${esc(p.asset||p.note||'video not added yet')}</span>${p.tiktok_date&&p.tiktok_date!==p.date?`<span class="small">TikTok: ${esc(fD.format(new Date(p.tiktok_date)))} ${esc(fT.format(new Date(p.tiktok_date)))}</span>`:''}${p.type==='carousel'?`<span class="small">Carousel · ${(p.assets||[]).length} slides</span>`:''}${peopleLine(p)?`<span class="small">${esc(peopleLine(p))}</span>`:''}${peopleBtns(p)}${p.permalink?`<a href="${esc(p.permalink)}">View on Instagram</a>`:''}</div></div>`;
   }
   document.getElementById('l').innerHTML=h||'<p class="empty">Nothing scheduled.</p>';
   renderMonth();
@@ -219,7 +224,7 @@ function renderMonth(){
   if(!pick){dl.innerHTML='<p class="empty">Tap a day to see its posts. Purple = planned, green = approved'+(platM==='tt'?' / scheduled in TikTok':'')+'.</p>';return;}
   const it=dayItems(pick);
   dl.innerHTML=`<p class="sec">${esc(fL.format(new Date(pick+'T12:00:00')))}</p>`+(it.length?it.map(x=>x.p
-    ?`<div class="post"><img src="${esc(x.img)}" alt=""><div class="i"><span class="time">${esc(fT.format(new Date(x.date)))}</span><span class="chip ${esc(x.status)}">${esc(x.status)}</span><span class="cap">${esc(x.p.caption)}</span><span class="small">${platM==='tt'?'TikTok':(x.p.grid===false?'Instagram · Reels tab only':'Instagram · on grid')}</span></div></div>`
+    ?`<div class="post"><img src="${esc(x.img)}" alt=""><div class="i"><span class="time">${esc(fT.format(new Date(x.date)))}</span><span class="chip ${esc(x.status)}">${esc(x.status)}</span><span class="cap">${esc(x.p.caption)}</span><span class="small">${platM==='tt'?'TikTok':(x.p.grid===false?'Instagram · Reels tab only':'Instagram · on grid')}</span>${peopleLine(x.p)?`<span class="small">${esc(peopleLine(x.p))}</span>`:''}${platM==='tt'?'':peopleBtns(x.p)}</div></div>`
     :`<div class="post"><img src="${esc(x.img)}" alt=""><div class="i"><span class="time">${esc(fT.format(new Date(x.date)))}</span><span class="chip posted">live</span><span class="cap">${esc(x.live.caption)}</span><a href="${esc(x.live.permalink)}">View on Instagram</a></div></div>`).join(''):'<p class="empty">Nothing this day.</p>');
 }
 document.getElementById('cal').addEventListener('click',e=>{if(drag.justDropped)return;const c=e.target.closest('.d.has');if(!c)return;pick=pick===c.dataset.day?null:c.dataset.day;renderMonth();});
@@ -283,10 +288,16 @@ window.addEventListener('touchend',()=>{if(drag.on)endDrag(false);});
 calEl.addEventListener('contextmenu',e=>{if(e.target.closest('.d.has'))e.preventDefault();});
 
 function changes(){
-  return plan.filter(p=>{const o=orig.find(x=>x.id===p.id);return o&&(o.date!==p.date||(o.tiktok_date||o.date)!==(p.tiktok_date||p.date)||(o.grid!==false)!==(p.grid!==false));});
+  return plan.filter(p=>{const o=orig.find(x=>x.id===p.id);return o&&(JSON.stringify(o.tags||[])!==JSON.stringify(p.tags||[])||JSON.stringify(o.collaborators||[])!==JSON.stringify(p.collaborators||[])||o.date!==p.date||(o.tiktok_date||o.date)!==(p.tiktok_date||p.date)||(o.grid!==false)!==(p.grid!==false));});
 }
 
 document.addEventListener('click',e=>{
+  const tg=e.target.closest('[data-tag],[data-collab]');
+  if(tg){const isTag=!!tg.dataset.tag,p=plan.find(x=>x.id===(tg.dataset.tag||tg.dataset.collab)),f=isTag?'tags':'collaborators';
+    const cur=(p[f]||[]).map(t=>'@'+t.replace(/^@/,'')).join(' ');
+    const v=prompt(isTag?'Instagram usernames to tag in this post (separate with spaces). Leave empty to remove tags:':'Collab invite: up to 3 Instagram usernames. The post shows on their profile too once they accept. Leave empty to remove:',cur);
+    if(v===null)return;let list=v.split(/[\s,]+/).map(t=>t.trim().replace(/^@/,'')).filter(t=>/^[A-Za-z0-9._]{1,30}$/.test(t));
+    if(!isTag)list=list.slice(0,3);p[f]=list;render();return;}
   const eye=e.target.closest('[data-eye]');
   if(eye){e.stopPropagation();const p=plan.find(x=>x.id===eye.dataset.eye);p.grid=false;sel=null;render();return;}
   const on=e.target.closest('[data-on]');
@@ -305,8 +316,9 @@ document.getElementById('copy').onclick=async()=>{
   const lines=['Planner changes:'];
   for(const p of [...plan].sort((a,b)=>new Date(a.date)-new Date(b.date))){
     const o=orig.find(x=>x.id===p.id);if(!o)continue;
-    const n=p.asset||'no video yet';
+    const n=first(p)||'no video yet';
     if(o.date!==p.date||(o.grid!==false)!==(p.grid!==false))lines.push(`- Instagram ${p.id} (${n}): ${fD.format(new Date(p.date))} ${fT.format(new Date(p.date))} · ${p.grid===false?'Reels tab only':'on grid'}`);
+    if(JSON.stringify(o.tags||[])!==JSON.stringify(p.tags||[])||JSON.stringify(o.collaborators||[])!==JSON.stringify(p.collaborators||[]))lines.push(`- Instagram ${p.id} (${n}): tag ${(p.tags||[]).map(t=>'@'+t).join(' ')||'nobody'} · collab ${(p.collaborators||[]).map(t=>'@'+t).join(' ')||'none'}`);
     if((o.tiktok_date||o.date)!==(p.tiktok_date||p.date))lines.push(`- TikTok ${p.id} (${n}): ${fD.format(new Date(p.tiktok_date))} ${fT.format(new Date(p.tiktok_date))}`);
   }
   const txt=lines.join('\n'),out=document.getElementById('out');
@@ -335,7 +347,8 @@ document.getElementById('save').onclick=async()=>{
     for(const p of changes()){const q=cur.posts.find(x=>x.id===p.id);if(!q)continue;
       if(['posted','publishing'].includes(q.status)&&q.date!==p.date)continue;
       if(q.tiktok_status==='scheduled'&&(q.tiktok_date||q.date)!==(p.tiktok_date||p.date))continue;
-      q.date=p.date;q.grid=p.grid;if(p.tiktok_date)q.tiktok_date=p.tiktok_date;n++;}
+      q.date=p.date;q.grid=p.grid;if(p.tiktok_date)q.tiktok_date=p.tiktok_date;
+      if(!['posted','publishing'].includes(q.status)){q.tags=p.tags||[];q.collaborators=p.collaborators||[];}n++;}
     const body=JSON.stringify(cur,null,2)+'\n';
     const put=await fetch(api,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:'Planner: move '+n+' post(s)',content:btoa(unescape(encodeURIComponent(body))),sha:f.sha,branch:'main'})});
     if(!put.ok)throw new Error(put.status===409?'busy':put.status===401||put.status===403?'key':'save');

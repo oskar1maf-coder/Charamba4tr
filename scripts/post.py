@@ -58,7 +58,7 @@ def public_url(asset):
 
 
 def wait_until_ready(container_id, kind):
-    limit = 600 if kind == "reel" else 120
+    limit = 600 if kind in ("reel", "video", "carousel") else 120
     waited = 0
     while waited <= limit:
         s = get(container_id, fields="status_code,status")
@@ -72,11 +72,57 @@ def wait_until_ready(container_id, kind):
     raise RuntimeError("Instagram took too long to process the file (10 min).")
 
 
+def is_video(name):
+    return name.lower().endswith((".mp4", ".mov"))
+
+
+def tag_list(usernames):
+    """Spread photo tags over the picture so they don't sit on top of each other."""
+    spots = [(0.5, 0.5), (0.3, 0.6), (0.7, 0.6), (0.3, 0.3), (0.7, 0.3), (0.5, 0.8)]
+    return json.dumps([{"username": u.lstrip("@"), "x": spots[i % len(spots)][0], "y": spots[i % len(spots)][1]}
+                       for i, u in enumerate(usernames)])
+
+
+def with_optional(make, extras, label):
+    """Create a container with tags/collaborators; if Instagram refuses them, retry once without."""
+    try:
+        return make(**extras)
+    except GraphError as e:
+        if not extras:
+            raise
+        print(f"WARNING: {label}: Instagram refused tags/collaborators ({str(e.body)[:200]}); posting without them.")
+        return make()
+
+
 def create_container(p):
     caption = p.get("caption", "")
     kind = p.get("type", "reel")
+    tags = [t for t in p.get("tags", []) if t]
+    collabs = [c.lstrip("@") for c in p.get("collaborators", []) if c][:3]
+    top = {"collaborators": json.dumps(collabs)} if collabs else {}
+
     if kind == "photo":
-        return post(f"{IG_ID}/media", image_url=public_url(p["asset"]), caption=caption)["id"]
+        extras = dict(top)
+        if tags:
+            extras["user_tags"] = tag_list(tags)
+        return with_optional(lambda **x: post(f"{IG_ID}/media", image_url=public_url(p["asset"]), caption=caption, **x)["id"],
+                             extras, p["id"])
+
+    if kind == "carousel":
+        children = []
+        for i, a in enumerate(p["assets"][:10]):
+            item_tags = p.get("slide_tags", {}).get(a) or (tags if i == 0 else [])
+            if is_video(a):
+                cid = post(f"{IG_ID}/media", media_type="VIDEO", video_url=public_url(a), is_carousel_item="true")["id"]
+                wait_until_ready(cid, "video")
+            else:
+                extras = {"user_tags": tag_list(item_tags)} if item_tags else {}
+                cid = with_optional(lambda **x: post(f"{IG_ID}/media", image_url=public_url(a), is_carousel_item="true", **x)["id"],
+                                    extras, f"{p['id']} slide {i+1}")
+            children.append(cid)
+        return with_optional(lambda **x: post(f"{IG_ID}/media", media_type="CAROUSEL", children=",".join(children),
+                                               caption=caption, **x)["id"], top, p["id"])
+
     params = dict(media_type="REELS", video_url=public_url(p["asset"]),
                   caption=caption,
                   share_to_feed="true" if p.get("grid", True) else "false")
@@ -85,16 +131,22 @@ def create_container(p):
         params["audio_name"] = audio
     if p.get("thumb_offset") is not None:
         params["thumb_offset"] = str(p["thumb_offset"])
-    try:
-        return post(f"{IG_ID}/media", **params)["id"]
-    except GraphError as e:
-        # If Instagram refuses the audio name, try once more without it.
-        # Safe: nothing has been published yet at this point.
-        if "audio_name" in params and "audio" in str(e.body).lower():
-            params.pop("audio_name")
-            params["video_url"] = public_url(p["asset"])
-            return post(f"{IG_ID}/media", **params)["id"]
-        raise
+    extras = dict(top)
+    if tags:
+        extras["user_tags"] = json.dumps([{"username": u.lstrip("@")} for u in tags])
+
+    def make(**x):
+        try:
+            return post(f"{IG_ID}/media", **params, **x)["id"]
+        except GraphError as e:
+            # If Instagram refuses the audio name, try once more without it.
+            # Safe: nothing has been published yet at this point.
+            if "audio_name" in params and "audio" in str(e.body).lower():
+                params.pop("audio_name")
+                params["video_url"] = public_url(p["asset"])
+                return post(f"{IG_ID}/media", **params, **x)["id"]
+            raise
+    return with_optional(make, extras, p["id"])
 
 
 def publish(p):
@@ -126,7 +178,7 @@ def main():
     due.sort(key=lambda p: p["date"])
     failures = 0
     for p in due[: CONFIG.get("max_posts_per_run", 1)]:
-        print(f"Publishing {p['id']} ({p['asset']})")
+        print(f"Publishing {p['id']} ({p.get('asset') or ', '.join(p.get('assets', []))})")
         p["status"] = "publishing"
         p["publishing_started"] = now.isoformat(timespec="seconds")
         save(cal, f"Publishing {p['id']}")

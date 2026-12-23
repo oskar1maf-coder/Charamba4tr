@@ -181,19 +181,18 @@
       "id": "bnp-mv",
       "date": "2026-12-31T18:00:00+01:00",
       "type": "reel",
-      "asset": null,
+      "asset": "bnp-music-video.mp4",
       "platforms": [
-        "instagram",
-        "youtube",
-        "tiktok"
+        "instagram"
       ],
       "caption": "Business n Pleasure out now ⚡",
-      "status": "placeholder",
+      "status": "draft",
       "grid": true,
-      "note": "Full music video. Instagram Reel + YouTube, video not added yet",
+      "note": "Full music video (Instagram). YouTube Premiere is uploaded by Charamba in YouTube Studio.",
       "tiktok_status": "placeholder",
       "tiktok_date": "2026-12-31T18:00:00+01:00",
-      "audio_name": "Business n Pleasure – Charamba"
+      "audio_name": "Business n Pleasure – Charamba",
+      "thumb_offset": 5000
     },
     {
       "id": "tc-06",

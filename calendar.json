@@ -152,19 +152,19 @@
     {
       "id": "bnp-bts",
       "date": "2026-12-26T19:00:00+01:00",
-      "type": "reel",
-      "asset": null,
+      "type": "carousel",
       "platforms": [
-        "instagram",
-        "tiktok"
+        "instagram"
       ],
       "caption": "Business n Pleasure. 31.12 ⚡",
       "status": "placeholder",
       "grid": false,
-      "note": "BTS from the Business n Pleasure shoot, video not added yet",
+      "note": "Business n Pleasure BTS photo carousel, pictures not added yet",
       "tiktok_status": "placeholder",
       "tiktok_date": "2026-12-26T19:00:00+01:00",
-      "audio_name": "Business n Pleasure – Charamba"
+      "assets": [],
+      "tags": [],
+      "collaborators": []
     },
     {
       "id": "bnp-mv",

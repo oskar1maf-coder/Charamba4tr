@@ -157,13 +157,24 @@
         "instagram"
       ],
       "caption": "Business n Pleasure. 31.12 ⚡",
-      "status": "placeholder",
+      "status": "draft",
       "grid": true,
-      "note": "Business n Pleasure BTS photo carousel, pictures not added yet",
+      "note": "Business n Pleasure BTS photo carousel (3 photos)",
       "tiktok_status": "placeholder",
       "tiktok_date": "2026-12-26T19:00:00+01:00",
-      "assets": [],
-      "tags": [],
+      "assets": [
+        "bnp-bts-1.jpg",
+        "bnp-bts-2.jpg",
+        "bnp-bts-3.jpg"
+      ],
+      "tags": [
+        "celena__veiga",
+        "flinkprod",
+        "polarcph_com",
+        "william.wintherjohn",
+        "nicolas_veiga",
+        "mohamedhussain14"
+      ],
       "collaborators": []
     },
     {

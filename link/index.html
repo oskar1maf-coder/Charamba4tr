@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charamba</title>
+<meta name="claude:search" content="A one-page link hub for the artist Charamba. A full-width studio photo sits behind the name, followed by large tap-friendly buttons to listen on streaming platforms and to follow on YouTube, Instagram and TikTok. Dark look with soft blue and purple tones, built for phones. Similar to a Linktree or link-in-bio page.">
+<meta name="description" content="Charamba. Stream The City and follow on YouTube, Instagram and TikTok.">
+<meta property="og:title" content="Charamba">
+<meta property="og:description" content="Stream The City. Out now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a14;--card:#151329;--card-hover:#1e1b3b;--line:#2f2b5c;--text:#eeedfa;--muted:#a9a6c9;--accent:#9b8cff;--accent-ink:#0e0b24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.page{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+.hero{position:relative;height:min(30vh,250px);min-height:170px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,10,20,0) 30%,rgba(11,10,20,.8) 72%,var(--bg) 100%)}
+.hero-text{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 24px 10px;text-align:center}
+.name{font-weight:800;font-size:clamp(26px,7.5vw,34px);letter-spacing:.02em;line-height:1;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.tag{margin-top:5px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+</style>
+<main class="page">
+  <header class="hero">
+    <img src="header.jpg" alt="Charamba standing in a hazy, warmly lit studio between large film lights during a video shoot" width="886" height="1250" fetchpriority="high">
+    <div class="hero-text">
+      <h1 class="name">Charamba</h1>
+      <p class="tag">Artist</p>
+    </div>
+  </header>
+
+<style>
+.links{padding:6px 18px 16px}
+.label{margin:12px 4px 7px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.btn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 15px;margin-bottom:7px;background:var(--card);border:1px solid var(--line);border-radius:13px;font-size:15px;font-weight:600;transition:background .15s,transform .15s,border-color .15s}
+.btn:hover{background:var(--card-hover);border-color:var(--accent)}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn .t{flex:1}
+.btn .go{width:15px;height:15px;opacity:.55;flex:none}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800}
+.btn.primary:hover{background:#b0a4ff}
+.btn.primary .sub{display:block;font-size:11px;font-weight:600;opacity:.75;margin-top:1px}
+.btn.primary svg .fill{fill:currentColor}
+</style>
+  <nav class="links" aria-label="Charamba links">
+    <p class="label">New</p>
+
+    <a class="btn primary" data-link="bnp-video" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path class="fill" d="M10 9v6l5-3z"/></svg>
+      <span class="t">Business n Pleasure<span class="sub">Music video · Premiere 31.12</span></span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <p class="label">Listen</p>
+
+    <a class="btn primary" data-link="spotify" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="fill" d="M10 8.5v7l6-3.5z"/></svg>
+      <span class="t">Spotify<span class="sub">Stream The City</span></span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="btn" data-link="apple" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+      <span class="t">Apple Music</span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="btn" data-link="youtube-music" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+      <span class="t">YouTube Music</span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="btn" data-link="tidal" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4-4 4 4-4 4zM11 8l4-4 4 4-4 4zM7 12l4 4-4 4-4-4zM15 12l4 4-4 4-4-4z" transform="translate(1 0) scale(.92) translate(1 1)"/></svg>
+      <span class="t">Tidal</span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="btn" data-link="amazon" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9c0-3 3.5-5 8-5s8 2 8 5v6c0 3-3.5 5-8 5s-8-2-8-5z"/><path d="M8 13c2.5 2 5.5 2 8 0"/></svg>
+      <span class="t">Amazon Music</span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="btn" data-link="deezer" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-3M7.5 19v-6M12 19V9M16.5 19V6M21 19V3"/></svg>
+      <span class="t">Deezer</span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <p class="label">Watch &amp; follow</p>
+
+    <a class="btn" data-link="youtube" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.2-2.5z"/></svg>
+      <span class="t">YouTube</span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="btn" data-link="instagram" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+      <span class="t">Instagram</span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="btn" data-link="tiktok" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.5"/></svg>
+      <span class="t">TikTok</span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+  </nav>
+
+<style>
+.foot{padding:0 20px 18px;text-align:center;font-size:11px;color:var(--muted);letter-spacing:.08em}
+@media (min-width:520px){body{background:radial-gradient(ellipse at top,#1d1943 0%,var(--bg) 60%)}.page{box-shadow:0 0 80px rgba(155,140,255,.1)}}
+</style>
+  <footer class="foot">&copy; Charamba</footer>
+</main>
+
+<script>
+/* Paste each real link between the quotes. Any link left empty is hidden from the page. */
+var LINKS = {
+  "bnp-video": "https://youtu.be/Jrf0WjU-PsE",
+  "spotify": "https://open.spotify.com/track/78eKPVYEikUeqVpS4PRdeF",
+  "apple": "https://music.apple.com/dk/album/the-city/6838306067?i=6838306072",
+  "youtube-music": "",
+  "tidal": "https://tidal.com/track/581535382/u",
+  "amazon": "https://music.amazon.com/albums/B0HSP3WPNS?marketplaceId=ATVPDKIKX0DER&musicTerritory=US&ref=dm_sh_7KyGGuXl1x7nbwHzPyD9jpInC",
+  "deezer": "https://link.deezer.com/s/35aDSpzKvaqQ8hSmD0Pml",
+  "youtube": "https://www.youtube.com/@charambamusic",
+  "instagram": "https://www.instagram.com/charamba4tr/",
+  "tiktok": "https://www.tiktok.com/@charamba4tr"
+};
+(function(){
+  var anyFilled = Object.keys(LINKS).some(function(k){return LINKS[k]});
+  document.querySelectorAll('[data-link]').forEach(function(a){
+    var url = LINKS[a.getAttribute('data-link')];
+    if (url) { a.setAttribute('href', url); }
+    else if (anyFilled) { a.style.display = 'none'; }
+  });
+})();
+</script>
+</body>
+</html>

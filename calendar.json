@@ -182,6 +182,23 @@
       "collaborators": []
     },
     {
+      "id": "bnp-teaser",
+      "date": "2026-12-28T14:00:00+01:00",
+      "tiktok_date": "2026-12-28T14:00:00+01:00",
+      "type": "reel",
+      "asset": "bnp-teaser-1.mp4",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "caption": "Business n Pleasure 31.12 ⚡️",
+      "status": "draft",
+      "tiktok_status": "draft",
+      "grid": false,
+      "audio_name": "Business n Pleasure – Charamba",
+      "note": "16s teaser from the music video"
+    },
+    {
       "id": "bnp-mv",
       "date": "2026-12-31T12:00:00+01:00",
       "type": "reel",
@@ -189,14 +206,28 @@
       "platforms": [
         "instagram"
       ],
-      "caption": "Business n Pleasure out now ⚡\nFull video on yt, link in bio",
+      "caption": "Business n Pleasure out now ⚡\nFull video on yt, link in bio\n\nThank you to our sponsors @thelabcph @dendanskefilmskole",
       "status": "draft",
       "grid": true,
       "note": "Full music video (Instagram). YouTube Premiere is uploaded by Charamba in YouTube Studio.",
       "tiktok_status": "placeholder",
       "tiktok_date": "2026-12-31T12:00:00+01:00",
       "audio_name": "Business n Pleasure – Charamba",
-      "thumb_offset": 5000
+      "thumb_offset": 5000,
+      "tags": [
+        "celena_veiga",
+        "oskarcharamba_",
+        "william.wintherjohn",
+        "flinkprod",
+        "polarcph_com",
+        "martha_wallstroem",
+        "brandur_teitsson",
+        "nicolas_veiga",
+        "_mohamedhussain",
+        "thelabcph",
+        "dendanskefilmskole"
+      ],
+      "collaborators": []
     },
     {
       "id": "tc-06",

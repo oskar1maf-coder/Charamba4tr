@@ -238,6 +238,150 @@
       "collaborators": ["celena___veiga", "william.wintherjohn", "flinkprod"]
     },
     {
+      "id": "bnp-clip-2",
+      "date": "2027-01-01T14:00:00+01:00",
+      "type": "reel",
+      "asset": "bnp-reel-2.mp4",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "caption": "It's all just a game to me ⚡️",
+      "status": "approved",
+      "grid": false,
+      "thumb_offset": 1700,
+      "tiktok_status": "approved",
+      "tiktok_date": "2027-01-01T14:00:00+01:00",
+      "audio_name": "Business n Pleasure – Charamba",
+      "note": "Caption clip from the music video, also a YouTube Short"
+    },
+    {
+      "id": "bnp-clip-4",
+      "date": "2027-01-02T14:00:00+01:00",
+      "type": "reel",
+      "asset": "bnp-reel-4.mp4",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "caption": "Now I'm enjoying my time",
+      "status": "approved",
+      "grid": false,
+      "thumb_offset": 1800,
+      "tiktok_status": "approved",
+      "tiktok_date": "2027-01-02T14:00:00+01:00",
+      "audio_name": "Business n Pleasure – Charamba",
+      "note": "Caption clip from the music video, also a YouTube Short"
+    },
+    {
+      "id": "bnp-clip-1",
+      "date": "2027-01-03T14:00:00+01:00",
+      "type": "reel",
+      "asset": "bnp-reel-1.mp4",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "caption": "I've done well today ⚡️",
+      "status": "approved",
+      "grid": false,
+      "thumb_offset": 1300,
+      "tiktok_status": "approved",
+      "tiktok_date": "2027-01-03T14:00:00+01:00",
+      "audio_name": "Business n Pleasure – Charamba",
+      "note": "Caption clip from the music video, also a YouTube Short"
+    },
+    {
+      "id": "bnp-clip-5",
+      "date": "2027-01-04T14:00:00+01:00",
+      "type": "reel",
+      "asset": "bnp-reel-5.mp4",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "caption": "Always been up to something",
+      "status": "approved",
+      "grid": false,
+      "thumb_offset": 6700,
+      "tiktok_status": "approved",
+      "tiktok_date": "2027-01-04T14:00:00+01:00",
+      "audio_name": "Business n Pleasure – Charamba",
+      "note": "Caption clip from the music video, also a YouTube Short"
+    },
+    {
+      "id": "bnp-clip-7",
+      "date": "2027-01-05T14:00:00+01:00",
+      "type": "reel",
+      "asset": "bnp-reel-7.mp4",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "caption": "So I made it a lifestyle ⚡️",
+      "status": "approved",
+      "grid": false,
+      "thumb_offset": 3500,
+      "tiktok_status": "approved",
+      "tiktok_date": "2027-01-05T14:00:00+01:00",
+      "audio_name": "Business n Pleasure – Charamba",
+      "note": "Caption clip from the music video, also a YouTube Short"
+    },
+    {
+      "id": "bnp-clip-6",
+      "date": "2027-01-06T14:00:00+01:00",
+      "type": "reel",
+      "asset": "bnp-reel-6.mp4",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "caption": "Business n Pleasure, full video on yt",
+      "status": "approved",
+      "grid": false,
+      "thumb_offset": 1300,
+      "tiktok_status": "approved",
+      "tiktok_date": "2027-01-06T14:00:00+01:00",
+      "audio_name": "Business n Pleasure – Charamba",
+      "note": "Caption clip from the music video, also a YouTube Short"
+    },
+    {
+      "id": "bnp-clip-3",
+      "date": "2027-01-07T14:00:00+01:00",
+      "type": "reel",
+      "asset": "bnp-reel-3.mp4",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "caption": "Forgot bout the wrong ones",
+      "status": "approved",
+      "grid": false,
+      "thumb_offset": 1700,
+      "tiktok_status": "approved",
+      "tiktok_date": "2027-01-07T14:00:00+01:00",
+      "audio_name": "Business n Pleasure – Charamba",
+      "note": "Caption clip from the music video, also a YouTube Short"
+    },
+    {
+      "id": "bnp-clip-8",
+      "date": "2027-01-08T14:00:00+01:00",
+      "type": "reel",
+      "asset": "bnp-reel-8.mp4",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "caption": "Is it business or pleasure? ⚡️",
+      "status": "approved",
+      "grid": false,
+      "thumb_offset": 1600,
+      "tiktok_status": "approved",
+      "tiktok_date": "2027-01-08T14:00:00+01:00",
+      "audio_name": "Business n Pleasure – Charamba",
+      "note": "Caption clip from the music video, also a YouTube Short"
+    },
+    {
       "id": "tc-06",
       "date": "2027-01-10T20:00:00+01:00",
       "type": "reel",

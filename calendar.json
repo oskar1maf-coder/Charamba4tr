@@ -188,20 +188,23 @@
     },
     {
       "id": "bnp-teaser",
+      "thumb_offset": 5000,
+      "tags": ["celena___veiga", "flinkprod", "polarcph_com", "william.wintherjohn", "nicolas__veiga", "mohamedhussain14", "selmacharamba", "trapstudioparis", "brandur_teitsson", "valdemar.munnecke", "nlymancom"],
+      "collaborators": ["oskarcharamba_"],
       "date": "2026-12-28T14:00:00+01:00",
       "tiktok_date": "2026-12-28T14:00:00+01:00",
       "type": "reel",
-      "asset": "bnp-teaser-1.mp4",
+      "asset": "bnp-teaser-7.mp4",
       "platforms": [
         "instagram",
         "tiktok"
       ],
       "caption": "Business n Pleasure 31.12 ⚡️\nYt premiere link in bio",
-      "status": "draft",
+      "status": "approved",
       "tiktok_status": "draft",
       "grid": false,
       "audio_name": "Business n Pleasure – Charamba",
-      "note": "16s teaser from the music video"
+      "note": "15s teaser from the music video"
     },
     {
       "id": "bnp-mv",

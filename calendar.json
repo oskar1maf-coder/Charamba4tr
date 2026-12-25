@@ -220,10 +220,7 @@
       "audio_name": "Business n Pleasure – Charamba",
       "thumb_offset": 5000,
       "tags": [
-        "celena___veiga",
         "oskarcharamba_",
-        "william.wintherjohn",
-        "flinkprod",
         "polarcph_com",
         "brandur_teitsson",
         "nicolas__veiga",
@@ -235,7 +232,7 @@
         "valdemar.munnecke",
         "nlymancom"
       ],
-      "collaborators": []
+      "collaborators": ["celena___veiga", "william.wintherjohn", "flinkprod"]
     },
     {
       "id": "tc-06",

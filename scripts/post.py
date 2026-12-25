@@ -78,7 +78,8 @@ def is_video(name):
 
 def tag_list(usernames):
     """Spread photo tags over the picture so they don't sit on top of each other."""
-    spots = [(0.5, 0.5), (0.3, 0.6), (0.7, 0.6), (0.3, 0.3), (0.7, 0.3), (0.5, 0.8)]
+    spots = [(0.5, 0.5), (0.3, 0.6), (0.7, 0.6), (0.3, 0.3), (0.7, 0.3), (0.5, 0.8),
+             (0.5, 0.2), (0.25, 0.75), (0.75, 0.75), (0.25, 0.45), (0.75, 0.45), (0.5, 0.65)]
     return json.dumps([{"username": u.lstrip("@"), "x": spots[i % len(spots)][0], "y": spots[i % len(spots)][1]}
                        for i, u in enumerate(usernames)])
 

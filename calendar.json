@@ -161,7 +161,7 @@
         "instagram"
       ],
       "caption": "Business n Pleasure 31.12 ⚡️\nBeen looking forward to sharing this one\nYt premiere link in bio",
-      "status": "publishing",
+      "status": "posted",
       "grid": true,
       "note": "Business n Pleasure BTS photo carousel (3 photos)",
       "tiktok_status": "placeholder",
@@ -187,7 +187,10 @@
       "collaborators": [
         "oskarcharamba_"
       ],
-      "publishing_started": "2026-12-26T13:34:09+00:00"
+      "publishing_started": "2026-12-26T13:34:09+00:00",
+      "posted_at": "2026-12-26T13:34:36+00:00",
+      "media_id": "18093262220321552",
+      "permalink": "https://www.instagram.com/p/DhaeJl4B5iz/"
     },
     {
       "id": "bnp-teaser",

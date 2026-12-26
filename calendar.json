@@ -161,7 +161,7 @@
         "instagram"
       ],
       "caption": "Business n Pleasure 31.12 ⚡️\nBeen looking forward to sharing this one\nYt premiere link in bio",
-      "status": "approved",
+      "status": "publishing",
       "grid": true,
       "note": "Business n Pleasure BTS photo carousel (3 photos)",
       "tiktok_status": "placeholder",
@@ -184,13 +184,30 @@
         "valdemar.munnecke",
         "nlymancom"
       ],
-      "collaborators": ["oskarcharamba_"]
+      "collaborators": [
+        "oskarcharamba_"
+      ],
+      "publishing_started": "2026-12-26T13:34:09+00:00"
     },
     {
       "id": "bnp-teaser",
       "thumb_offset": 5000,
-      "tags": ["celena___veiga", "flinkprod", "polarcph_com", "william.wintherjohn", "nicolas__veiga", "mohamedhussain14", "selmacharamba", "trapstudioparis", "brandur_teitsson", "valdemar.munnecke", "nlymancom"],
-      "collaborators": ["oskarcharamba_"],
+      "tags": [
+        "celena___veiga",
+        "flinkprod",
+        "polarcph_com",
+        "william.wintherjohn",
+        "nicolas__veiga",
+        "mohamedhussain14",
+        "selmacharamba",
+        "trapstudioparis",
+        "brandur_teitsson",
+        "valdemar.munnecke",
+        "nlymancom"
+      ],
+      "collaborators": [
+        "oskarcharamba_"
+      ],
       "date": "2026-12-28T14:00:00+01:00",
       "tiktok_date": "2026-12-28T14:00:00+01:00",
       "type": "reel",
@@ -235,7 +252,11 @@
         "valdemar.munnecke",
         "nlymancom"
       ],
-      "collaborators": ["celena___veiga", "william.wintherjohn", "flinkprod"]
+      "collaborators": [
+        "celena___veiga",
+        "william.wintherjohn",
+        "flinkprod"
+      ]
     },
     {
       "id": "bnp-clip-2",

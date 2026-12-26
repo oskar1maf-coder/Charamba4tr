@@ -4,12 +4,21 @@
   "biography": "4 The Records",
   "followers_count": 113,
   "follows_count": 1,
-  "media_count": 6,
+  "media_count": 7,
   "name": "Charamba",
   "username": "charamba4tr",
   "picture": "grid/profile.jpg"
  },
  "posts": [
+  {
+   "id": "18093262220321552",
+   "type": "FEED",
+   "on_grid": true,
+   "thumb": "grid/18093262220321552.jpg",
+   "permalink": "https://www.instagram.com/p/DhaeJl4B5iz/",
+   "timestamp": "2026-12-26T13:34:28+0000",
+   "caption": "Business n Pleasure 31.12 ⚡️\nBeen looking forward to sharing this one\nYt premiere link in bio"
+  },
   {
    "id": "18134577329476358",
    "type": "REELS",

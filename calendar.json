@@ -220,12 +220,15 @@
         "tiktok"
       ],
       "caption": "Business n Pleasure 31.12 ⚡️\nYt premiere link in bio",
-      "status": "publishing",
+      "status": "posted",
       "tiktok_status": "scheduled",
       "grid": false,
       "audio_name": "Business n Pleasure – Charamba",
       "note": "15s teaser from the music video",
-      "publishing_started": "2026-12-28T13:38:31+00:00"
+      "publishing_started": "2026-12-28T13:38:31+00:00",
+      "posted_at": "2026-12-28T13:39:14+00:00",
+      "media_id": "17902021467683257",
+      "permalink": "https://www.instagram.com/reel/DhfoOC3BdSe/"
     },
     {
       "id": "bnp-mv",

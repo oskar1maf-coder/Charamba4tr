@@ -4,7 +4,7 @@
   "biography": "4 The Records",
   "followers_count": 114,
   "follows_count": 1,
-  "media_count": 7,
+  "media_count": 6,
   "name": "Charamba",
   "username": "charamba4tr",
   "picture": "grid/profile.jpg"
@@ -112,7 +112,7 @@
   {
    "id": "18151598992564198",
    "type": "REELS",
-   "on_grid": true,
+   "on_grid": false,
    "thumb": "grid/18151598992564198.jpg",
    "permalink": "https://www.instagram.com/reel/DgVP205o-rm/",
    "timestamp": "2026-11-29T16:22:27+0000",

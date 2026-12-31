@@ -239,7 +239,7 @@
         "instagram"
       ],
       "caption": "Business n Pleasure out now ⚡\nFull video on yt, link in bio\n\nThank you to our sponsors @thelabcph @filmskolendk\n\nLeather jacket from @queserasera.official\n@nlymancom",
-      "status": "approved",
+      "status": "publishing",
       "grid": true,
       "note": "Full music video (Instagram). YouTube Premiere is uploaded by Charamba in YouTube Studio.",
       "tiktok_status": "placeholder",
@@ -263,7 +263,8 @@
         "celena___veiga",
         "william.wintherjohn",
         "flinkprod"
-      ]
+      ],
+      "publishing_started": "2026-12-31T11:37:55+00:00"
     },
     {
       "id": "bnp-clip-2",
